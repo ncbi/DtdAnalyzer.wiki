@@ -17,7 +17,7 @@ This paper describes an open-source Java/XSLT application that can be used to an
 
 The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), at part of the National Library of Medicine, for a number of years. We have recently decided to release it as a self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
  
-The heart of the tool is a Java application,which converts a DTD into an XML file, containing all the contextual information found in the DTD (parents, children, attributes).  Additionally, annotations can be added to any DTD element by adding a structured comment to that element in the DTD file that falls through as an elements in the resultant XML (somewhat similar to the purpose of the xs:document element). 
+The heart of the tool is a Java application which converts a DTD into an XML file containing all the contextual information found in the DTD (parents, children, attributes).  Additionally, annotations can be added to DTD elements by adding structured comments to elements in the DTD file.  These falls through into the XML as elements. (The function of the annotations is similar to the purpose of the xs:document element). 
  
 The resultant XML could be used for many purposes.  The two that we have used it for at NCBI have been:
 * Documentation - The original use case for the XML was to produce documentation of the DTD for end-users who did not have the experience to read a DTD file.  We use XSLT to create a series of interconnected HTML pages from the XML.
