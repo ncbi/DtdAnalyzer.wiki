@@ -15,7 +15,7 @@ This paper describes an open-source Java/XSLT application that can be used to an
 
 > (Detailed description of your paper/proposal. This description must be long enough, and detailed enough, that the peer reviewers will be able to evaluate the fit of your topic in the conference as a whole and your qualifications to speak on this topic.)
 
-The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), at part of the National Library of Medicine, for a number of years. We have recently decided to release it as a self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
+The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), a part of the National Library of Medicine, for a number of years. We have recently decided to release it as a self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
  
 The heart of the tool is a Java application which converts a DTD into an XML file containing all the contextual information found in the DTD (parents, children, attributes).  Additionally, annotations can be added to DTD elements by adding structured comments to elements in the DTD file.  These falls through into the XML as elements. (The function of the annotations is similar to the purpose of the xs:document element). 
  
