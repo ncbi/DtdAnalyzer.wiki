@@ -20,7 +20,7 @@ The DtdAnalyzer tool has been used at the National Center for Biotechnology Info
 The heart of the tool is a Java application which converts a DTD into an XML file containing all the contextual information found in the DTD (parents, children, attributes).  Additionally, annotations can be added to DTD elements by adding structured comments to elements in the DTD file.  These falls through into the XML as elements. (The function of the annotations is similar to the purpose of the xs:document element). 
  
 The resultant XML could be used for many purposes.  The two that we have used it for at NCBI have been:
-* Documentation - The original use case for the XML was to produce documentation of the DTD for end-users who did not have the experience to read a DTD file.  We use XSLT to create a series of interconnected HTML pages from the XML.
+* Documentation - The original use case for the XML was to produce documentation of the DTD for end-users who did not have the experience to read a DTD file.  We use XSLT to create a series of interconnected HTML pages from the XML. (Sadly, I don't know that any of these are public - maybe the ones for GaP, or TaxPub?)
 * Comparison of DTDs - More recently, we have developed XSLT that will aid in the comparison of XML files generated from two different DTDs.  For example, this could be used to produce a summary of the differences between two different versions of a DTD, or the differences between the original JATS files and an extension of JATS.  
 
 Needs a concluding statement
