@@ -21,7 +21,7 @@ The heart of the tool is a Java application which converts a DTD into an XML fil
  
 The resultant XML could be used for many purposes.  The two that we have used it for at NCBI have been:
 * Documentation - The original use case for the XML was to produce documentation of the DTD for end-users who did not have the experience to read a DTD file.  We use XSLT to create a series of interconnected HTML pages from the XML.
-* Comparison of DTDs - More recently, we have developed XSLT that will compare two XML files generated from two different DTDs to compare.  
+* Comparison of DTDs - More recently, we have developed XSLT that will aid in the comparison of XML files generated from two different DTDs.  For example, this could be used to produce a summary of the differences between two different versions of a DTD, or the differences between the original JATS files and an extension of JATS.  
 
 Needs a concluding statement
 
