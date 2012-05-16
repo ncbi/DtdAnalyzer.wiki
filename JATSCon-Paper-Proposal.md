@@ -15,13 +15,15 @@ This paper describes an open-source Java/XSLT application that can be used to an
 
 > (Detailed description of your paper/proposal. This description must be long enough, and detailed enough, that the peer reviewers will be able to evaluate the fit of your topic in the conference as a whole and your qualifications to speak on this topic.)
 
-The DtdAnalyzer tool has been in use within NCBI for some time, and we have recently decided to make it independent of NCBI infrastructure and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
+The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), at part of the National Library of Medicine, for a number of years. We have recently decided to release it as a self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
  
-The heart of the tool is a Java application, written by Demian Hess, which converts a DTD into XML elements and attributes.  Once in that form, the DTD is amenable to transformations with XSLT.
+The heart of the tool is a Java application,which converts a DTD into an XML file, containing all the contextual information found in the DTD (parents, children, attributes).  Additionally, annotations can be added to any DTD element by adding a structured comment to that element in the DTD file. 
  
-One XSLT stylesheet, written by Kim Tryka, produces structured XHTML reference documentation describing the DTD.  The DTD can be annotated with special comments, which will then be used in the documentation.
- 
-Another XSLT stylesheet can be used to compare two DTDs.  This is useful to see the changes from one DTD that is an extension of JATS, or to see the changes that were made in a later version of the same DTD.
+The resultant XML could be used for many purposes.  The two that we have used it for at NCBI have been:
+* Documentation - The original use-case for the XML was to produce documentation of the DTD for end-users who did not have the experience to read a DTD file.  Currently, we use XSLT to create HTML pages.
+* Comparison of DTDs - More recently, we have developed XSLT that will compare two XML files generated from two different DTDs to compare.  This could be used to compare different versions of the same DTD or an extension of a DTD with the original version.
+
+
 
 ## Related Info
 
