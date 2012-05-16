@@ -1,6 +1,4 @@
-Here's where we can collaborate on a paper proposal for presenting this project at [JATSCon 2012](http://jats.nlm.nih.gov/jats-con/) (October 16 & 17, 2012).
-
-Deadline for the submission is Friday, May 18, and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submissions.html).
+_Here's where we can collaborate on a paper proposal for presenting this project at [JATSCon 2012](http://jats.nlm.nih.gov/jats-con/) (October 16 & 17, 2012).  Deadline for the submission is Friday, May 18, and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submissions.html)._
 
 ## Title
 
