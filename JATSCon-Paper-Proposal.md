@@ -1,4 +1,6 @@
-_Here's where we can collaborate on a paper proposal for presenting this project at [JATSCon 2012](http://jats.nlm.nih.gov/jats-con/) (October 16 & 17, 2012).  Deadline for the submission is Friday, May 18, and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submissions.html)._
+_Here's where we can collaborate on a paper proposal for presenting this project at [JATSCon 2012]
+(http://jats.nlm.nih.gov/jats-con/) (October 16 & 17, 2012).  Deadline for the submission is Friday, May 18, 
+and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submissions.html)._
 
 ## Title
 
@@ -6,7 +8,8 @@ _Here's where we can collaborate on a paper proposal for presenting this project
 
 ## Brief Description
 
-> (200-word description of your paper, mentioning the key topic(s) or findings. This will be the basis of the paper's description in the conference program.)
+> (200-word description of your paper, mentioning the key topic(s) or findings. This will be the basis of 
+> the paper's description in the conference program.)
 
 This paper describes an open-source Java/XSLT application that can be used to analyze DTDs, output reference documentation and Schematron validation files, and compare two DTDs to see where they are different.
 
