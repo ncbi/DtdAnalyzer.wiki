@@ -15,13 +15,6 @@ This paper describes an open-source Java/XSLT application that can be used to an
 output reference documentation, compare two DTDs to see where they are different, and convert 
 DTDs into Schematron.
 
-
-## Abstract/Summary
-
-> (Detailed description of your paper/proposal. This description must be long enough, 
-> and detailed enough, that the peer reviewers will be able to evaluate the fit of your 
-> topic in the conference as a whole and your qualifications to speak on this topic.)
-
 The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), a part of 
 the National Library of Medicine, for a number of years. We have recently decided to release it as a 
 self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
@@ -31,6 +24,13 @@ contextual information found in the DTD (parents, children, attributes). Additio
 added to DTD elements by adding structured comments to elements in the DTD file. These fall through to the 
 XML as elements. (The function of the annotations is similar to the purpose of the xs:document element). 
  
+
+## Abstract/Summary
+
+> (Detailed description of your paper/proposal. This description must be long enough, 
+> and detailed enough, that the peer reviewers will be able to evaluate the fit of your 
+> topic in the conference as a whole and your qualifications to speak on this topic.)
+
 The resultant XML could be used for many purposes.  Here are just a few uses that have been developed at 
 NCBI: 
 * Documentation - The original use case for the XML was to produce documentation of the DTD for end-users 
