@@ -31,13 +31,14 @@ The resulting XML can be transformed to create many useful outputs.
 > and detailed enough, that the peer reviewers will be able to evaluate the fit of your 
 > topic in the conference as a whole and your qualifications to speak on this topic.)
 
-The resultant XML could be used for many purposes.  Here are just a few uses that have been developed at 
-NCBI: 
-* Documentation - The original use case for the XML was to produce documentation of the DTD for end-users 
-who did not have the experience to read a DTD file.  We use XSLT to create a series of interconnected HTML 
-pages from the XML. _(Comment to be removed before submission....sadly, I don't know that any of these are 
-public - maybe the ones for GaP, or TaxPub? --reply(ahamelers): Frontmatter's will be up and public once we
-can get the problems we previously reported fixed—they are eager for this to happen.)_
+NCBI has developed XSLT scripts that operate on the XML output of the DTD converter, to support three important use cases:
+
+* Documentation - End users often lack the technical expertise to read DTDs, particularly when the schema 
+has been highly modularized. NCBI uses the DtdAnalyzer to create an HTML representation of a DTD, so that 
+the content model can be visualized in a web browser. Annotations entered into the DTD appear on the web 
+page with the content model, thus providing usage and semantic information.  For example, see the TaxPub 
+documentation, hosted on SourceForge:  http://taxpub.sourceforge.net/taxpub-doc/related-object.html.
+
 * DTD Comparison - More recently, we have developed XSLT that will aid in the comparison of XML files 
 generated from two different DTDs. For example, this could be used to produce a summary of the differences 
 between two different versions of a DTD, or the differences between the original JATS files and an extension 
