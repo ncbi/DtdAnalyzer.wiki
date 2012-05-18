@@ -32,29 +32,29 @@ The resulting XML can be transformed to create many useful outputs, and a basic 
 > topic in the conference as a whole and your qualifications to speak on this topic.)
 
 NCBI has developed XSLT stylesheets that operate on the XML output of the DTD converter, to support 
-three important use cases:
+four important use cases:
 
-* Documentation - End users often lack the technical expertise to read DTDs, particularly when the schema 
+* Documentation. End users often lack the technical expertise to read DTDs, particularly when the schema 
 has been highly modularized. NCBI uses the DtdAnalyzer to create an HTML representation of a DTD, so that 
 the content model can be visualized in a web browser. Annotations entered into the DTD appear on the web 
 page with the content model, thus providing usage and semantic information.  For example, see the TaxPub 
 documentation, hosted on SourceForge:  http://taxpub.sourceforge.net/taxpub-doc/related-object.html.
 
-* Comparison and Analysis - The DTDAnalyzer can produce human-readable reports that pinpoint differences 
-between two closely-related schema.  These reports are useful when extending or subsetting XML 
+* Comparison and Analysis. The DTDAnalyzer can produce human-readable reports that pinpoint differences 
+between two closely-related schemas.  These reports are useful when extending or subsetting XML 
 vocabularies, maintaining multiple versions of a complex DTD, or when performing content analysis for a 
 large scale data conversion project.
 
-* Automated scaffolding and scripting: Scaffolding is the automated creation of code in order to minimize human effort, reduce errors, and enforce coding conventions. Output from the DTDAnalyzer can be used to scaffold XSLT scripts, thus allowing programmers to rapidly create XML conversion applications. 
+* Automated scaffolding and scripting. Scaffolding is the automated creation of code in order to minimize human effort, reduce errors, and enforce coding conventions. Output from the DTDAnalyzer can be used to scaffold XSLT scripts, thus allowing programmers to rapidly create XML conversion applications. 
 
-* Conversion to Schematron - The DtdAnalyzer can convert DTDs into Schematron.  Schematron is a rule-based
-validation language, and, in this conversion, the DTD content model is transformed into sets of assertions
+* Conversion to Schematron. The DtdAnalyzer can convert DTDs into Schematron.  Schematron is a rule-based
+validation language.  In this conversion, the DTD content model is transformed into sets of assertions
 against the content of a document.  Although Schematron and DTDs both address similar use-cases 
-(document validation), there are certain scenarios where Schematron is preferable.
+(document validation), there are a variety of scenarios where Schematron is preferable.
 
-Despite the rise of alternate schema technologies, XML DTDs have proven to be resilient and remain widely used in the publishing field. One drawback to DTDs, however, has been the lack of tools that enable DTDs to be read and manipulated programmatically. 
+Despite the rise of alternate schema technologies, XML DTDs have proven to be resilient and remain widely used in the publishing field. One drawback to DTDs, however, has been the lack of tools that enable them to be read and manipulated programmatically. 
 
-By transforming DTDs into a simple, easy-to-manipulate XML structure, the DTDAnalyzer makes it possible for XML practitioners to develop a wide range of applications in order tomore efficiently manage content, document schemas, and improve the quality of conversion processes.
+By transforming DTDs into a simple, easy-to-manipulate XML structure, the DTDAnalyzer makes it possible for XML practitioners to develop a wide range of applications in order to more efficiently manage content, document schemas, and improve the quality of conversion processes.
 
 ## Related Info
 
