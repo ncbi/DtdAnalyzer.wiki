@@ -12,7 +12,7 @@ and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submiss
 > the paper's description in the conference program.)
 
 This paper describes an open-source Java/XSLT application that allows users to analyze and manipulate XML DTDs.  The application can be used to generate reference documentation, create reports comparing two DTDs, 
-and convert DTDs into Schematron.  [DH wrote: ... and to automatically scaffold conversion scripts.  What does this mean?]
+and convert DTDs into Schematron, and to automatically scaffold conversion scripts.
 
 The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), a part of 
 the National Library of Medicine, for a number of years, to help maintain the suite of NLM DTDs, and to develop new conversion applications. NCBI has recently decided to release it as a 
