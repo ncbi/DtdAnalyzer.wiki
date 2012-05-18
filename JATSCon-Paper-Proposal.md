@@ -11,19 +11,19 @@ and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submiss
 > (200-word description of your paper, mentioning the key topic(s) or findings. This will be the basis of 
 > the paper's description in the conference program.)
 
-This paper describes an open-source Java/XSLT application that can be used to analyze DTDs, 
-output reference documentation, compare two DTDs to see where they are different, and convert 
-DTDs into Schematron.
+This paper describes an open-source Java/XSLT application that allows users to analyze and manipulate XML DTDs.  The application can be used to generate reference documentation, create reports comparing two DTDs, 
+and convert DTDs into Schematron.  [DH wrote: ... and to automatically scaffold conversion scripts.  What does this mean?]
 
 The DtdAnalyzer tool has been used at the National Center for Biotechnology Information (NCBI), a part of 
-the National Library of Medicine, for a number of years. We have recently decided to release it as a 
+the National Library of Medicine, for a number of years, to help maintain the suite of NLM DTDs, and to develop new conversion applications. NCBI has recently decided to release it as a 
 self-contained application and to move its development onto GitHub (https://github.com/Klortho/DtdAnalyzer).
  
-The heart of the tool is a Java application which converts a DTD into an XML file containing all the 
-contextual information found in the DTD (parents, children, attributes). Additionally, annotations can be 
-added to DTD elements by adding structured comments to elements in the DTD file. These fall through to the 
-XML as elements. (The function of the annotations is similar to the purpose of the xs:document element). 
- 
+The heart of the tool is a Java application which converts a DTD into an XML representation, including
+all the element, attribute, and entity declarations contained inside the DTD.  Additionally, DTDs can be
+annotated with specially-formatted comments which are recognized by this converter, and these annotations
+and delivered in the XML output.
+
+The resulting XML can be transformed to create many useful outputs.
 
 ## Abstract/Summary
 
