@@ -12,8 +12,8 @@ and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submiss
 > the paper's description in the conference program.)
 
 This paper describes an open-source Java/XSLT application that can be used to analyze DTDs, 
-output reference documentation and Schematron validation files, and compare two DTDs to see 
-where they are different.
+output reference documentation, compare two DTDs to see where they are different, and convert 
+DTDs into Schematron.
 
 
 ## Abstract/Summary
