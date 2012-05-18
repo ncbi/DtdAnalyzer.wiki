@@ -46,11 +46,8 @@ of JATS.
 the DTD XML, which can be used to test any document for compliance with the DTD rules. The Schematron file 
 provides useful pattern matching and meaningful error reporting.
 
-_Needs a concluding statement_
 These tools are extremely useful in their own right, and are just some of the potential uses for the 
 DtdAnalyzer tool.
-
-_How will we indicate our "qualifications to speak on this topic"?_
 
 ## Related Info
 
