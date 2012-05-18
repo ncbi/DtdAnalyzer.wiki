@@ -21,9 +21,9 @@ self-contained application and to move its development onto GitHub (https://gith
 The heart of the tool is a Java application which converts a DTD into an XML representation, including
 all the element, attribute, and entity declarations contained inside the DTD.  Additionally, DTDs can be
 annotated with specially-formatted comments which are recognized by this converter, and these annotations
-and delivered in the XML output.
+are delivered in the XML output.
 
-The resulting XML can be transformed to create many useful outputs.
+The resulting XML can be transformed to create many useful outputs, and a basic set of those transformation stylesheets, as described above, are included with this tool.
 
 ## Abstract/Summary
 
