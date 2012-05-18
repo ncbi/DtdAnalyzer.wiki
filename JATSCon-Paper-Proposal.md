@@ -4,7 +4,7 @@ and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submiss
 
 ## Title
 
-**DtdAnalyzer - a tool for analyzing DTDs**
+**DtdAnalyzer - a tool for analyzing and manipulating XML DTDs**
 
 ## Brief Description
 
