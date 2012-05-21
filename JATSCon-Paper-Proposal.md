@@ -2,6 +2,8 @@ _Here's where we can collaborate on a paper proposal for presenting this project
 (http://jats.nlm.nih.gov/jats-con/) (October 16 & 17, 2012).  Deadline for the submission is Friday, May 18, 
 and the submission form is [here](http://jats.nlm.nih.gov/jats-con/forms/Submissions.html)._
 
+_Submitted [this version](https://github.com/Klortho/DtdAnalyzer/wiki/JATSCon-Paper-Proposal/abdc95c47a88c25c913fbe5be33f96ba39ccb314) on Friday, May 18._
+
 ## Title
 
 **DtdAnalyzer - a tool for analyzing and manipulating XML DTDs**
