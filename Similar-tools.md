@@ -1,11 +1,20 @@
-* [DTD to XML Schema tool](http://www.w3.org/2000/04/schema_hack/)
+## [DTDInst](http://www.thaiopensource.com/relaxng/dtdinst/)
+Part of trang.
 
-* [perlSGML](http://savannah.nongnu.org/projects/perlsgml/) - by Earl Hood.  Need to tease apart the differences between that and SGML::DTDParse.  I *think* this was an earlier incarnation, that got supplanted by the latter.
+## [DTDDoc](http://dtddoc.sourceforge.net/)
 
-* [Perl SGML::DTDParse](http://search.cpan.org/~ehood/SGML-DTDParse-2.00/bin/dtdparse), also by Earl Hood.  On CPAN.  Here are some other links related to this:
+This is a very nice Java tool, in many ways similar to what we're trying to do here.  The biggest difference that I can see is that he doesn't do any intermediate format, so it's impossible to use the tool for anything other than documentation.  Nevertheless, the syntax of the annotations, and the resultant documentation, are very pretty!  Also nice is that he's made it into both an Ant task and a Maven plugin.  But, ironically, no shell scripts that I can see -- so it's not very friendly to those outside the Java community.
 
-  * [Norm Walsh's page](http://nwalsh.com/perl/dtdparse/), which I believe has old, out-of-date info, prior to Earl Hood's involvement
-  * [Sourceforge project page](http://sourceforge.net/projects/dtdparse/)
-  * [Home page on sourceforge](http://dtdparse.sourceforge.net/) - last updated 2005
+See also the [Sourceforge project page](http://sourceforge.net/projects/dtddoc/).
 
-* [DTDInst](http://www.thaiopensource.com/relaxng/dtdinst/) - part of trang.
+## [DTD to XML Schema tool](http://www.w3.org/2000/04/schema_hack/)
+
+## [perlSGML](http://savannah.nongnu.org/projects/perlsgml/)
+By Earl Hood.  Not sure what the differences are between this and SGML::DTDParse.  I *think* this was an earlier incarnation, that got supplanted by the latter.
+
+## [Perl SGML::DTDParse](http://search.cpan.org/~ehood/SGML-DTDParse-2.00/bin/dtdparse)
+Also by Earl Hood.  On CPAN.  Here are some other links related to this:
+
+* [Norm Walsh's page](http://nwalsh.com/perl/dtdparse/), which I believe has old, out-of-date info, prior to Earl Hood's involvement
+* [Sourceforge project page](http://sourceforge.net/projects/dtdparse/)
+* [Home page on sourceforge](http://dtdparse.sourceforge.net/) - last updated 2005
