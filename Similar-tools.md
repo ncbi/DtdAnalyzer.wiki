@@ -9,6 +9,8 @@ See also the [Sourceforge project page](http://sourceforge.net/projects/dtddoc/)
 
 ## [DTD to XML Schema tool](http://www.w3.org/2000/04/schema_hack/)
 
+## [NekoDTD](http://people.apache.org/~andyc/neko/doc/dtd/index.html)
+
 ## [perlSGML](http://savannah.nongnu.org/projects/perlsgml/)
 By Earl Hood.  Not sure what the differences are between this and SGML::DTDParse.  I *think* this was an earlier incarnation, that got supplanted by the latter.
 
