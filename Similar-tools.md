@@ -9,6 +9,9 @@ See also the [Sourceforge project page](http://sourceforge.net/projects/dtddoc/)
 
 ## [DTD to XML Schema tool](http://www.w3.org/2000/04/schema_hack/)
 
+## [LiveDTD](http://www.sagehill.net/livedtd/)
+Converts a DTD into a "live" version, which looks pretty much the same, but it is indexed, and all of the names are hyperlinks to the places in the DTD where those names are defined.  This kind of "syntax highlighting / view source" view might be a really nice addition.  Here's a [sample](http://www.sagehill.net/livedtd/html40loose/).
+
 ## [NekoDTD](http://people.apache.org/~andyc/neko/doc/dtd/index.html)
 
 ## [perlSGML](http://savannah.nongnu.org/projects/perlsgml/)
