@@ -73,4 +73,13 @@ Markdown was designed to be easy to write and easy to read in its plain text for
 being convertible into valid XHTML.  Markdown is widely used, and among the lightweight 
 markup languages, it is considered to look the most like plain text.
 
+## Autolinking
 
+Here is how you make links to other documentation pages:
+
+* Element tags must be preceded with a backtick:  \`\<split> -> `<split>.
+* Attribute:  \@instrument -> @instrument
+* Parameter entity:  \%banana.ent; -> %banana.ent;
+* General entity:  \&fleegle-pic; -> &fleegle-pic;
+
+To disable any of these, just precede them with a backslash. E.g. \\`<split>, \\@Instrument, \\%banana.ent;, or \\&fleegle-pic;
