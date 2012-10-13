@@ -21,17 +21,15 @@ Other options and arguments are:
 * -t, --title *dtd-title* - Specify the title of this DTD. This will be
   output within a `<title>` element under the root `<declarations>` element of 
   the output XML.
-* -r,--roots *roots*  the set of possible root elements for conforming to this 
-  DTD.  These elements will be tagged with a 'root=true' attribute in the output.  
-  This will also cause the program to find those elements that are not reachable 
-  from this set of possible root elements, and to tag those with a 
-  'reachable=false' attribute.  The argument to this should be a space-delimited 
-  list of element names.
-* --docproc *cmd* - Command to use to process structured comments.  This command 
-  should take its input on stdin, and produce valid XHTML on stdout.
+* -r,--roots *roots* - Specify the set of possible root elements for 
+  documents conforming to this DTD. Elements that are not reachable from this 
+  set of root elements will be omitted from the documentation.
 * -m,--markdown - Causes structured comments to be processed as Markdown. 
   Requires pandoc to be installed on the system, and accessible to this process. 
   Same as `--docproc pandoc`.
+* --docproc *cmd* - Command to use to process structured comments.  
+  This command should take its input on stdin, and produce valid XHTML 
+  fragments on stdout (i.e. not a complete XHTML document).
 * -P,--param *param=value* - Parameter name & value to pass to the XSLT.  You
   can use multiple instances of this option.
 * --css *file*  - Specify a css file to add to each HTML.  Defaults to dtddoc.css.
@@ -41,7 +39,7 @@ Other options and arguments are:
 * --nosuffixes - If this option is given, it prevents the documentor from adding 
   suffixes to output filenames.  By default, these are added to prevent problems 
   on Windows machines when filenames differ only by case (for example, 
-  "leftarrow.html" and "LeftArrow".html).
+  `ge-leftarrow.html` and `ge-LeftArrow.html`).
 * --exclude *elems* - List of elements that should be excluded from the 
   documentation.  This should be space-delimited.
 * --exclude-except *elems* - List of exceptions to the elements that should be
