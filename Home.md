@@ -4,7 +4,6 @@ For now, this is where the DtdAnalyzer documentation resides. See also the [READ
 
 ## For users
 
-* [[Getting started]]
 * Reference
     * [[dtdanalyzer usage]]
     * [[dtddocumentor usage]]
