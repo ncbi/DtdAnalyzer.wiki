@@ -1,0 +1,60 @@
+The `dtdanalzyer` and `dtddocumentor` tools recognize specially-formatted comments in the DTDs.  The main use-case for this is to allow DTD designers to embed documentation into the DTD itself, much like the conventions for Javadoc or the `<annotation>` element inside XML Schema Documents (XSD).
+
+The following example illustrates many of the features supported.  Note that the annotation text is in Markdown format.
+
+    <!--~~ <split>
+    Specifies the main ingredients of a banana split.
+    Remember the following:
+    * One banana,
+    * Two banana,
+    * Three banana,
+    * Four.
+
+    ~~ model
+    Four bananas make a bunch and so do many more.
+
+    ~~ tags
+    root rock-group mess-of-fun
+
+    ~~ examples
+        <split>
+          <banana instrument='guitar'>Fleegle</banana>
+          <banana instrument='drums'>Bingo</banana>
+          <banana instrument='bass'>Drooper</banana>
+          <banana instrument='keyboard'>Snorky</banana>
+        </split>
+    ~~-->
+
+    <!ELEMENT split (banana)*>
+
+The comment documents the `<split>` element that is defined by the DTD.
+
+In order to create an annotation that will be recognized by the tool, the comment must start with two tilde characters (i.e., the opening comment tag should be `<!--~~`). Everything following that opening tag, and up to the last double-tilde seen within the comment, is considered to be significant annotation.
+
+Following the opening comment tag and on the same line, the user must insert an identifier that specifies the DTD object to which the annotation applies. In the example above, the annotation applies to the `<split>` element. Annotations can also be applied to the DTD as a whole, a single module (usually a file), an element, an attribute, a general entity, or a parameter entity.
+
+The user can divide each annotation block into separate sections. A section is introduced by a newline followed by two tildes and then a keyword that "names" the section. By default, the first section is implicitly defined to be of type "notes".
+
+In the example for the `<split>` element, the "notes" section includes all the text up to and including the fourth bullet item in the list. Following that, the line `~~ model` introduces a new "model" section that contains a single line of text.
+
+The current set of recognized annotation sections consists of:
+
+notes: General notes about the element
+
+model: Notes related to the content model of an element. In general, this is used to provide usage information.
+
+tags: A list of tag keywords that are assigned to that object. These tags can then be used for grouping or filtering. For example, the tag "root" is used by default by the document generator to identify elements that can act as the root element of a document instance.
+
+schematron: A list of assert and report Schematron rules. These are discussed in more detail below.
+
+examples: A section allowing DTD authors to give examples showing proper usage of the item.
+
+The DtdAnalyzer interprets the contents of each annotation section according to its type, and then inserts those contents into an <annotation> element in the output.
+
+The notes, model, and examples sections are parsed as Markdown and converted into XHTML. The tags section, in contrast, is interpreted merely as a list of keywords. If an annotation section type is not recognized, then it is considered to be a section of documentation in Markdown format, and it will also be converted into XHTML and inserted into the output.
+
+We chose Markdown as the default documentation format for several reasons. Markdown was designed to be easy to write and easy to read in its plain text format, while being convertible into valid XHTML.4 Among the lightweight markup languages, Markdown is considered to look the most like plain text.5
+
+Another advantage of this syntax over similar ones is that authors are free to use HTML tags directly, if they are not interested in learning the wiki-like syntax. For example, hyperlinks can be written using the `<a href="...">` HTML element, tables can be inserted using the HTML `<table>` element, etc.
+
+Finally, Markdown is in wide use, and there are a large number of mature open-source implementations,6 so annotations written in Markdown will be able to be processed for the foreseeable future.
