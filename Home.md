@@ -6,6 +6,11 @@ For now, this is where the DtdAnalyzer documentation resides. See also the [READ
 
 ### User
 
+* Getting started
+* Reference
+    * [[dtdanalyzer usage]]
+    * [[dtddocumentor usage]]
+    * [[Structured comments]]
 * [Release Notes](https://github.com/NCBITools/DtdAnalyzer/blob/master/ReleaseNotes.md)
 
 ### Developer 
