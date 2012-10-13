@@ -14,7 +14,7 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
 6.  After committing the changes above, tag the repository with the new version number (“`v0.8`”):
 
-    ```$ git tag -a v0.8 -m 'tagging version 0.8'```
+    ```$ git tag -a v0.8 -m 'Tagging version 0.8'```
 
 7.  Build the DtdAnalyzer-x.x.tar.gz and DtdAnalyzer-x.x.zip:
 
