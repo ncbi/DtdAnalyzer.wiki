@@ -1,10 +1,10 @@
-##Prerequisites
-
 To build the code and do development, you'll need:
 
 * [git](http://git-scm.com/), for forking the source code repository from GitHub. Run `git` on the command line to see if it's there.
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) v5 or later, for compiling Java sources. Run `java -version` and `javac` on the command line to see if it's there.
 * [Apache Ant](http://ant.apache.org/), for building D2RQ. Run `ant` on the command line to see if it's there.
+
+If you don't have ant, you can also build with make -- see below.
 
 ##Getting the source
 
