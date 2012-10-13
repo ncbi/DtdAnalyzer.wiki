@@ -1,4 +1,4 @@
-dtdanalyzer produces an XML representation (elements and attributes) of a DTD.
+`dtdanalyzer` produces an XML representation (elements and attributes) of a DTD.
 Basic usage is:
 
     dtdanalyzer [-d <xml-file> | -s <system-id> | -p <public-id>] [other-options] [<output file>]
