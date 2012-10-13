@@ -2,9 +2,7 @@ Welcome to the DtdAnalyzer wiki!
 
 For now, this is where the DtdAnalyzer documentation resides. See also the [README file](https://github.com/NCBITools/DtdAnalyzer/blob/master/README.md).
 
-## Contents
-
-### Users
+## For users
 
 * Getting started
 * Reference
@@ -13,18 +11,18 @@ For now, this is where the DtdAnalyzer documentation resides. See also the [READ
     * [[Structured comments]]
 * [Release Notes](https://github.com/NCBITools/DtdAnalyzer/blob/master/ReleaseNotes.md)
 
-### Developers
+## For developers
 
 * [[Development environment]]
 * [[Dependencies]]
 * [[Release procedure]]
 
-### See also
+## See also
 
 * [[Similar tools]]
 * [DtdAnalyzer: A tool for analyzing and manipulating DTDs](http://www.ncbi.nlm.nih.gov/books/NBK100354/) - on NCBI Bookshelf
 
-### Archives
+## Archives
 
 * [Paper proposal for JATSCon 2012](wiki/JATSCon-Paper-Proposal) - original paper proposal
 
