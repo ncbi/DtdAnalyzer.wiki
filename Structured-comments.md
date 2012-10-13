@@ -77,9 +77,9 @@ markup languages, it is considered to look the most like plain text.
 
 Here is how you make links to other documentation pages:
 
-* Element tags must be preceded with a backtick:  \`\<split> -> `<split>.
-* Attribute:  \@instrument -> @instrument
-* Parameter entity:  \%banana.ent; -> %banana.ent;
-* General entity:  \&fleegle-pic; -> &fleegle-pic;
+* Element tags must be preceded with a backtick:  \`\<split> → <a href='el-split.html'>&lt;split></a>.
+* Attribute:  @instrument → <a href='att-instrument.html'>@instrument</a>
+* Parameter entity:  %banana.ent; → <a href='pe-banana.html'>%banana.ent;</a>
+* General entity:  &fleegle-pic; → <a href='ge-fleegle-pic.html'>&fleegle-pic;</a>
 
-To disable any of these, just precede them with a backslash. E.g. \\`<split>, \\@Instrument, \\%banana.ent;, or \\&fleegle-pic;
+To disable any of these, just precede them with a backslash. E.g. \\`&lt;split>, \\@Instrument, \\%banana.ent;, or \\&fleegle-pic;
