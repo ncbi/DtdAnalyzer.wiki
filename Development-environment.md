@@ -36,9 +36,9 @@ To run the DtdAnalyzer tools, you need to do at least `ant jar`.
 
 There is a very rudimentary Makefile still present in the directory, in case
 you don't have ant.  To use it, you'll have to make sure all the requisite
-`.jar` files are in your `CLASSPATH`.  The `script/setenv.sh` and 
+`.jar` files are in your *CLASSPATH*.  The `script/setenv.sh` and 
 `script\setenv.bat` scripts will set this up.  They require you to set
-the `DTDANALYZER_HOME` directory first.  So, for example, on Unix, put this
+the *DTDANALYZER_HOME* directory first.  So, for example, on Unix, put this
 in your `.bashrc`:
 
     export DTDANALYZER_HOME=/home/zombo/git/NCBITools/DtdAnalyzer
