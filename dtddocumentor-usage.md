@@ -1,6 +1,6 @@
 `dtddocumentor` produces HTML documentation from a DTD.  Basic usage is:
 
-    dtddocumentor [-d *xml-file* | -s *system-id* | -p *public-id*] [*other-options*]
+    dtddocumentor [-d <xml-file> | -s <system-id> | -p <public-id>] [other-options]
 
 All options have a short and a long form.   At least one option must be given that specifies
 the DTD that is to be processed.
