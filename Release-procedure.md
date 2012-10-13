@@ -27,14 +27,14 @@ This page has a detailed step-by-step instructions for a developer to follow to 
     ```$ git push --tags```
 
 10.  Draft an announcement including:
- * Summary of changes (copied from Release notes)
- * Names of major contributors
- * Links to [downloads page](https://github.com/NCBITools/DtdAnalyzer/downloads), release notes (specific version, not "master"), [project page](https://github.com/NCBITools/DtdAnalyzer)
+    * Summary of changes (copied from Release notes)
+    * Names of major contributors
+    * Links to [downloads page](https://github.com/NCBITools/DtdAnalyzer/downloads), release notes (specific version, not "master"), [project page](https://github.com/NCBITools/DtdAnalyzer)
 
 11.  Announce to (ideas):
- * [JATS list](http://www.mulberrytech.com/JATS/JATS-List/index.html)
- * NCBI news item
- * NCBI twitter feed
+    * [JATS list](http://www.mulberrytech.com/JATS/JATS-List/index.html)
+    * NCBI news item
+    * NCBI twitter feed
  
 12. Announce on Twitter, Google Plus, etc.
 
