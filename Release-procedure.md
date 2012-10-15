@@ -6,7 +6,7 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
 2.  Build and run tests.
 
-3.  Make sure the README is up-to-date with any important changes.
+3.  Make sure the README is up-to-date with any important changes.  Under "Download the latest release ...", make sure it points to the download file URLs as they *will be*, after this release is uploaded to that area.
 
 4.  Decide on version number, e.g., `0.8` (for something fairly major) or `0.8.12` (for mostly bug-fixes).
 
