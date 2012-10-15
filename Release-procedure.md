@@ -44,3 +44,5 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
 15. Start a new section in `RELEASE_NOTES.md` for the next version so that contributors can update it immediately as they commit changes
 
+16. Update the index page in [the gh-pages branch](https://github.com/NCBITools/DtdAnalyzer/tree/gh-pages) with new version information, readme file, and download links (may be handled by a post-commit hook in the future).
+
