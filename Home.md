@@ -11,6 +11,7 @@ Download the latest version (0.1) of the DtdAnalyzer from these links:
 * Reference
     * [[dtdanalyzer usage]]
     * [[dtddocumentor usage]]
+    * [[compare-dtds.xsl usage]]
     * [[Structured comments]]
 * [Release Notes](https://github.com/NCBITools/DtdAnalyzer/blob/master/ReleaseNotes.md)
 
