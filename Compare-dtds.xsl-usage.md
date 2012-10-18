@@ -1,4 +1,4 @@
-Until the comparison function gets fully integrated (see [GitHub issue #5](https://github.com/NCBITools/DtdAnalyzer/issues/5) it is still a bit tedious to run.  
+Until the comparison function gets fully integrated (see [GitHub issue #5](https://github.com/NCBITools/DtdAnalyzer/issues/5)) it is still a bit tedious to run.  
 
 Run it using two passes of the dtdanalyzer.  The first pass processes DTDv2, and the second pass does two things:  processes DTDv1, and then runs the comparison stylesheet.
 
