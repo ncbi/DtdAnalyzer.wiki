@@ -14,6 +14,18 @@ Converts a DTD into a "live" version, which looks pretty much the same, but it i
 
 ## [NekoDTD](http://people.apache.org/~andyc/neko/doc/dtd/index.html)
 
+## [ODD](http://wiki.tei-c.org/index.php/ODD) (One Document Does it all)
+
+In particular, the ODD language lets you:
+
+* Document constraints for a schema in an XML vocabulary that is mostly independent of any particular schema language (except that it uses RELAX NG to describe content models).
+
+* Keep constraints, comments, and prose documentation together.
+
+* Generate DTD, XSD, RELAX NG (compact and full) schemas
+
+* Generate documentation in HTML, Word, PDF, and EPUB formats using the Roma tool.
+
 ## [perlSGML](http://savannah.nongnu.org/projects/perlsgml/)
 By Earl Hood.  Not sure what the differences are between this and SGML::DTDParse.  I *think* this was an earlier incarnation, that got supplanted by the latter.
 
