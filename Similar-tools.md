@@ -19,11 +19,8 @@ Converts a DTD into a "live" version, which looks pretty much the same, but it i
 In particular, the ODD language lets you:
 
 * Document constraints for a schema in an XML vocabulary that is mostly independent of any particular schema language (except that it uses RELAX NG to describe content models).
-
 * Keep constraints, comments, and prose documentation together.
-
 * Generate DTD, XSD, RELAX NG (compact and full) schemas
-
 * Generate documentation in HTML, Word, PDF, and EPUB formats using the Roma tool.
 
 ## [perlSGML](http://savannah.nongnu.org/projects/perlsgml/)
