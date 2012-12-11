@@ -1,8 +1,8 @@
 Here is a very preliminary page of documentation on the new (see issue #33) feature to allow you to use the DtdAnalyzer to generate XSLT stylesheets that can convert XML instance documents into JSON format.
 
-Test and example files are in test/xml2json.
+Test and example files are in [test/xml2json](/NCBITools/DtdAnalyzer/tree/master/test/xml2json).
 
-A very simple, working example is given by the DTD sample1.dtd and the instance document sample1.xml.  You can convert the DTD into an XSLT stylesheet with the command:
+A very simple, working example is given by the DTD [sample1.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.dtd) and the instance document [sample1.xml](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.xml].  You can convert the DTD into an XSLT stylesheet with the command:
 
     dtd2xml2json -s sample1.dtd sample1-2json.xsl
 
@@ -34,7 +34,8 @@ This should produce the following output:
 
 ## Specifying the location of the base XSLT
 
-The generated stylesheet needs to import the base stylesheet xslt/xml2json.xsl.
+The generated stylesheet needs to import the base stylesheet 
+[xslt/xml2json.xsl](/NCBITools/DtdAnalyzer/blob/master/xslt/xml2json.xsl).
 Since the generated stylesheet might be moved to some other location and run from
 there, the relative path to the base stylesheet might vary.  To accommodate this,
 you can use the --basexslt command-line parameter to specify the full or relative
@@ -43,7 +44,18 @@ statement of the generated stylesheet.  For example, if you know that you will
 deploy the generated stylesheet and the base stylesheet into the same directory,
 you would use the following command to generate the XML-to-JSON stylesheet:
 
-     dtd2xml2json -r Result -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl
+     dtd2xml2json -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl
+
+## Other sample / test files
+
+The sample files here are progressively more interesting, and walking through them
+should provide a tutorial on how to annotate the DTD to get the JSON output that you
+want.
+
+### sample2 - overriding the default translation
+
+In [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), ...
+
 
 ## Limitations
 
