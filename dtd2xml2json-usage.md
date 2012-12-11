@@ -105,6 +105,87 @@ Then the resultant JSON will look like this:
         "ERROR": "Invalid db name specified: fleegle",
     ....
 
+Also in [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), we
+tell the utility what to do with the &lt;ErrorList&gt; element, as follows:
+
+    <!--~~ <ErrorList>
+    This one is special because it can take any number of TermSet and/or OP
+    children.  So it doesn't fit cleanly into either a JSON array or object.
+    ~~json
+    <object>
+      <array name='"phrasesnotfound"' content='PhraseNotFound'/>
+      <array name='"fieldsnotfound"' content='FieldNotFound'/>
+    </object>
+    ~~-->
+    <!ELEMENT ErrorList (PhraseNotFound*, FieldNotFound*)>
+
+This tells the tool that when it encounters an &lt;ErrorList&gt; element, it 
+should convert it into a JSON object with two array children.  The first child
+will have a member name "phrasesnotfound", and the content of that array will
+be derived from the XML objects that match the XPath expression PhrasesNotFound.
+
+With this definition, the following XML,
+
+  <ErrorList>
+    <PhraseNotFound>not found phrase #1</PhraseNotFound>
+    <PhraseNotFound>not found phrase #2</PhraseNotFound>
+    <FieldNotFound>not found field #1</FieldNotFound>
+    <FieldNotFound>not found field #2</FieldNotFound>
+  </ErrorList>
+
+is converted into this JSON:
+
+    "errorlist": {
+        "phrasesnotfound": [
+            "not found phrase #1",
+            "not found phrase #2"
+        ],
+        "fieldsnotfound": [
+            "not found field #1",
+            "not found field #2"
+        ]
+    }
+
+### sample3 - importing a custom stylesheet
+
+[sample3.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.dtd)
+illustrates how to add custom templates to handle situations that are more
+complicated than can be handled by the DTD annotations.
+
+Normally, as mentioned above, you would invoke the tool with the "--basexslt" 
+command-line argument in order to tell it where the base stylesheet resides.
+If you want to augment the auto-generated stylesheet with your own custom 
+templates, then you can do this by setting the value of the "--basexslt"
+argument to your custom stylesheet, and then, in that stylesheet, importing
+the base.
+
+So, for this example, you would run the tool with this command:
+
+    dtd2xml2json -s sample3.dtd --basexslt sample3.xsl sample3-2json.xsl
+
+Then, at the top of 
+[sample3.xsl](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.xsl),
+add:
+
+    <xsl:import href="../../xslt/xml2json.xsl"/>
+
+Of course, the relative path that you use will depend on where you put the
+base stylesheet in your final deployment.
+
+[sample3.xsl](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.xsl) 
+defines a template for the &lt;TranslationStack&gt; element.  Therefore,
+we need to tell the tool that it should not generate a template for this 
+element, and that is done by adding the following annotation to the DTD:
+
+    <!--~~ <TranslationStack>
+
+    ~~json
+    <ignore/>
+    ~~-->
+    <!ELEMENT TranslationStack ((TermSet|OP)*)>
+        
+
+
 
 
 ## Limitations
