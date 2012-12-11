@@ -28,6 +28,10 @@ This should produce the following output:
         }
     }
 
+## Data flow
+
+[[dtd2xml2json-diagram.png]]
+
 ## Specifying the location of the base XSLT
 
 The generated stylesheet needs to import the base stylesheet xslt/xml2json.xsl.
@@ -39,4 +43,4 @@ statement of the generated stylesheet.  For example, if you know that you will
 deploy the generated stylesheet and the base stylesheet into the same directory,
 you would use the following command to generate the XML-to-JSON stylesheet:
 
-     dtd2xml2json -r Result -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl 
+     dtd2xml2json -r Result -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl

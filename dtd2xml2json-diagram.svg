@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="744.09448819"
+   height="1052.3622047"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   sodipodi:docname="block-diagram.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape">
+  <defs
+     id="defs4">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lend"
+       style="overflow:visible;">
+      <path
+         id="path3253"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow2Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow2Lend"
+       style="overflow:visible;">
+      <path
+         id="path3271"
+         style="font-size:12.0;fill-rule:evenodd;stroke-width:0.62500000;stroke-linejoin:round;"
+         d="M 8.7185878,4.0337352 L -2.2072895,0.016013256 L 8.7185884,-4.0017078 C 6.9730900,-1.6296469 6.9831476,1.6157441 8.7185878,4.0337352 z "
+         transform="scale(1.1) rotate(180) translate(1,0)" />
+    </marker>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="6.1230318e-14 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective10" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     gridtolerance="10000"
+     guidetolerance="10"
+     objecttolerance="10"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="2.8"
+     inkscape:cx="304.13121"
+     inkscape:cy="826.13471"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1440"
+     inkscape:window-height="850"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#ffb380;stroke:#ff7f2a;stroke-opacity:1;stroke-linejoin:round;stroke-linecap:square"
+       id="rect2385"
+       width="113.40172"
+       height="65.553284"
+       x="125.77377"
+       y="123.74871" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot2401"
+       style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       transform="translate(50.507627,-153.54319)"><flowRegion
+         id="flowRegion2403"><rect
+           id="rect2405"
+           width="89.385742"
+           height="42.696148"
+           x="91.428574"
+           y="292.36218"
+           style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;font-family:Arial;-inkscape-font-specification:Arial" /></flowRegion><flowPara
+         id="flowPara2407">sample1</flowPara><flowPara
+         id="flowPara2409">.dtd</flowPara></flowRoot>    <rect
+       style="fill:#e3dbdb;stroke:#916f6f;stroke-opacity:1"
+       id="rect2411"
+       width="135.62508"
+       height="65.553284"
+       x="280.69009"
+       y="122.57008" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot2413"
+       style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       transform="translate(195.32241,-145.63045)"><flowRegion
+         id="flowRegion2415"><rect
+           id="rect2417"
+           width="121.71062"
+           height="22.493097"
+           x="91.428574"
+           y="292.36218"
+           style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;font-family:Arial;-inkscape-font-specification:Arial" /></flowRegion><flowPara
+         id="flowPara2421">dtd2xml2json</flowPara></flowRoot>    <rect
+       style="fill:#f4d7d7;stroke:#c83737;stroke-opacity:1"
+       id="rect2425"
+       width="113.40172"
+       height="65.553284"
+       x="126.13675"
+       y="227.62595" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot2427"
+       style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       transform="translate(50.870605,-49.665954)"><flowRegion
+         id="flowRegion2429"><rect
+           id="rect2431"
+           width="89.385742"
+           height="42.696148"
+           x="91.428574"
+           y="292.36218"
+           style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;font-family:Arial;-inkscape-font-specification:Arial" /></flowRegion><flowPara
+         id="flowPara2433">sample1</flowPara><flowPara
+         id="flowPara2435">.xml</flowPara></flowRoot>    <rect
+       style="fill:#ff2a2a;stroke:#ffaaaa;stroke-opacity:1"
+       id="rect2437"
+       width="113.40172"
+       height="65.553284"
+       x="291.80176"
+       y="227.62595" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot2439"
+       style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       transform="translate(216.53562,-49.665956)"><flowRegion
+         id="flowRegion2441"><rect
+           id="rect2443"
+           width="89.385742"
+           height="42.696148"
+           x="91.428574"
+           y="292.36218"
+           style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;font-family:Arial;-inkscape-font-specification:Arial" /></flowRegion><flowPara
+         id="flowPara2445">sample1</flowPara><flowPara
+         id="flowPara2447">-2json.xsl</flowPara></flowRoot>    <rect
+       style="fill:#e9c6af;stroke:#c83737;stroke-opacity:1"
+       id="rect2449"
+       width="113.40172"
+       height="65.553284"
+       x="466.55817"
+       y="225.60564" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot2451"
+       style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       transform="translate(391.29203,-51.686262)"><flowRegion
+         id="flowRegion2453"><rect
+           id="rect2455"
+           width="89.385742"
+           height="42.696148"
+           x="91.428574"
+           y="292.36218"
+           style="font-size:20px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;font-family:Arial;-inkscape-font-specification:Arial" /></flowRegion><flowPara
+         id="flowPara2457">sample1</flowPara><flowPara
+         id="flowPara2459">.json</flowPara></flowRoot>    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="M 239.53847,260.40259 L 291.80176,260.40259"
+       id="path5584"
+       inkscape:connector-type="polyline"
+       inkscape:connection-start="#rect2425"
+       inkscape:connection-end="#rect2437" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="M 348.50263,188.12337 L 348.50262,227.62595"
+       id="path5586"
+       inkscape:connector-type="polyline"
+       inkscape:connection-start="#rect2411"
+       inkscape:connection-end="#rect2437" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="M 405.20348,259.74709 L 466.55817,259.03778"
+       id="path5588"
+       inkscape:connector-type="polyline"
+       inkscape:connection-start="#rect2437"
+       inkscape:connection-end="#rect2449" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend);stroke-miterlimit:4;stroke-dasharray:1,1;stroke-dashoffset:0"
+       d="M 182.72308,227.62595 L 182.58916,189.30199"
+       id="path5590"
+       inkscape:connector-type="polyline"
+       inkscape:connection-start="#rect2425"
+       inkscape:connection-end="#rect2385" />
+    <text
+       xml:space="preserve"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial;-inkscape-font-specification:Arial"
+       x="115.35714"
+       y="213.79076"
+       id="text6113"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan6115"
+         x="115.35714"
+         y="213.79076">conforms to</tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-start:none;marker-end:url(#Arrow2Lend)"
+       d="M 239.67549,156.11929 L 280.19009,155.83167"
+       id="path6145"
+       inkscape:connector-type="polyline"
+       inkscape:connection-start="#rect2385"
+       inkscape:connection-end="#rect2411" />
+  </g>
+</svg>
