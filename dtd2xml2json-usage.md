@@ -54,7 +54,38 @@ want.
 
 ### sample2 - overriding the default translation
 
-In [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), ...
+In [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), we 
+override the default behavior of the tool in a couple of different ways.
+
+By default, when the generated stylesheet converts an XML element into a member
+of a JSON object, it uses the lowercase version of the element name as the member
+name.  In sample2.dtd, we override this behavior for the &lt;ERROR&gt; element by
+adding the annotation:
+
+    <!--~~ <ERROR>
+    This element (tested in sample2a.xml) becomes a key-value pair, and the key is
+    specified by the name attribute here.  By default, the key would be "error", but
+    we want to preserve the all-uppercase "ERROR".  Note that the value of the name 
+    attribute is an XPath expression, so it is enclosed in quotes.
+    ~~json
+    <json name='"ERROR"'/>
+    ~~-->
+    <!ELEMENT ERROR            (#PCDATA)>	<!-- .+ -->
+
+With that annotation, if the instance document has, for example,
+
+    <Result>
+      <ERROR>Invalid db name specified: fleegle</ERROR>
+    ....
+
+Then the resultant JSON will look like this:
+
+    {
+        "resulttype": "sample2",
+        "version": "0.2",
+        "ERROR": "Invalid db name specified: fleegle",
+    ....
+
 
 
 ## Limitations
