@@ -4,7 +4,7 @@ Test and example files are in test/xml2json.
 
 A very simple, working example is given by the DTD sample1.dtd and the instance document sample1.xml.  You can convert the DTD into an XSLT stylesheet with the command:
 
-    dtd2xml2json -r Result -s sample1.dtd sample1-2json.xsl
+    dtd2xml2json -s sample1.dtd sample1-2json.xsl
 
 Then, use the resulting XSLT to transform the instance into JSON with the command:
 
@@ -13,8 +13,8 @@ Then, use the resulting XSLT to transform the instance into JSON with the comman
 This should produce the following output:
 
     {
-        "version": "0.1",
-        "resulttype": "",
+        "resulttype": "sample1",
+        "version": "0.2",
         "dblist": [
             "pubmed",
             "protein",
@@ -44,3 +44,8 @@ deploy the generated stylesheet and the base stylesheet into the same directory,
 you would use the following command to generate the XML-to-JSON stylesheet:
 
      dtd2xml2json -r Result -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl
+
+## Limitations
+
+* We assume that the root element can be translated neatly into a JSON object.  This
+  might not be the case.
