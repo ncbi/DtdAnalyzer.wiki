@@ -10,7 +10,26 @@ Then, use the resulting XSLT to transform the instance into JSON with the comman
 
     xsltproc sample1-2json.xsl sample1.xml
 
-This should produce the following output:
+If the instance XML document looks like this:
+
+    <?xml version="1.0"?>
+    <!DOCTYPE Result SYSTEM "sample1.dtd">
+      
+    <Result>
+      <DbList>
+        <DbName>pubmed</DbName>
+        <DbName>protein</DbName>
+        <DbName>nuccore</DbName>
+        <DbName>nucleotide</DbName>
+      </DbList>
+      <DbInfo>
+        <DbName>pubmed</DbName>
+        <MenuName>PubMed</MenuName>
+        <Description>PubMed bibliographic record</Description>
+      </DbInfo>
+    </Result>
+
+Then this should produce the following output:
 
     {
         "resulttype": "sample1",
