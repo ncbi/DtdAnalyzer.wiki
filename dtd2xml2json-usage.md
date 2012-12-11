@@ -47,5 +47,9 @@ you would use the following command to generate the XML-to-JSON stylesheet:
 
 ## Limitations
 
-* We assume that the root element can be translated neatly into a JSON object.  This
-  might not be the case.
+This project is not intended to be a robust and comprehensive solution to the problem
+of mapping any possible XML to clean JSON.  Here are some of the current limitations.
+
+* We assume that the root element can be translated neatly into a JSON object.  That is, 
+  it has element content and none of its kids can appear more than once.
+* Any root element will never appear as a child of another element.
