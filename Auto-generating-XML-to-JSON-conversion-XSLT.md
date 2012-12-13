@@ -210,12 +210,12 @@ be derived from the XML objects that match the XPath expression PhrasesNotFound.
 
 With this definition, the following XML,
 
-  <ErrorList>
-    <PhraseNotFound>not found phrase #1</PhraseNotFound>
-    <PhraseNotFound>not found phrase #2</PhraseNotFound>
-    <FieldNotFound>not found field #1</FieldNotFound>
-    <FieldNotFound>not found field #2</FieldNotFound>
-  </ErrorList>
+    <ErrorList>
+        <PhraseNotFound>not found phrase #1</PhraseNotFound>
+        <PhraseNotFound>not found phrase #2</PhraseNotFound>
+        <FieldNotFound>not found field #1</FieldNotFound>
+        <FieldNotFound>not found field #2</FieldNotFound>
+    </ErrorList>
 
 is converted into this JSON:
 
