@@ -1,4 +1,6 @@
-The dtd2xml2json command provides a framework for generating stylesheets that can convert XML instance documents into JSON format.  (See GitHub issue #33).
+The `dtd2xml2json` command generates XSLT stylesheets that can convert XML instance documents into JSON format.  (See GitHub issue #33).  
+
+See the [[dtd2xml2json usage]] page for detailed usage information (or enter the command `dtd2xml2json --help`).
 
 The following is a block diagram illustrating how this works.  The DTD, which can contain special annotations, is used to generate an XSLT stylesheet.  That XSLT stylesheet is used to convert instance documents that conform to that DTD into JSON.
 
