@@ -193,7 +193,7 @@ Next is a more complicated example.  We tell the utility what to do with
 the &lt;ErrorList&gt; element, as follows:
 
     <!--~~ <ErrorList>
-    This one is special because it can take any number of TermSet and/or OP
+    This one is special because it can take any number of PhraseNotFound and/or FieldNotFound
     children.  So it doesn't fit cleanly into either a JSON array or object.
     ~~json
     <object>
