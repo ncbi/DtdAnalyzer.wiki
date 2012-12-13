@@ -230,7 +230,13 @@ is converted into this JSON:
         ]
     }
 
-## Importing a custom stylesheet
+## Customizing with a stylesheet
+
+Sometimes the json annotations described above will not be adequate to
+specify the exact structure of the desired JSON output.  You can write custom templates 
+in an XSLT in order to handle those cases.
+
+### Importing a custom stylesheet
 
 [sample3.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.dtd)
 illustrates how to add custom templates to handle situations that are more
@@ -267,7 +273,56 @@ element, and that is done by adding the following annotation to the DTD:
     <ignore/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
-        
+
+The templates in sample3.xsl convert the &lt;TranslationStack> element into
+a tree structure, looking like this:
+
+    {
+        "resulttype": "sample3",
+        "version": "0.2",
+        "translationstack":
+            [
+                "AND",
+                [
+                    "OR",
+                    [
+                        "OR",
+                        {
+                            "term": "\"neoplasms\"[MeSH Terms]",
+                            "field": "MeSH Terms"
+                        },
+                        {
+                            "term": "\"neoplasms\"[All Fields]",
+                            "field": "All Fields"
+                        }
+                    ],
+                    {
+                        "term": "\"cancer\"[All Fields]",
+                        "field": "All Fields"
+                    }
+                ],
+                [
+                    "RANGE",
+                    {
+                        "term": "2012/09/25[EDAT]",
+                        "field": "EDAT"
+                    },
+                    {
+                        "term": "2012/11/24[EDAT]",
+                        "field": "EDAT"
+                    }
+                ]
+            ]
+    }
+
+### Writing a custom stylesheet
+
+Take a look at the utility templates and functions at the top of the base stylesheet
+[xml2json.xsl](/NCBITools/DtdAnalyzer/blob/master/xslt/xml2json.xsl).  Your custom
+templates should make use of these.  See 
+[sample3.xsl](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.xsl)
+for an example.
+
 ## Limitations
 
 This project is not intended to be a robust and comprehensive solution to the problem
