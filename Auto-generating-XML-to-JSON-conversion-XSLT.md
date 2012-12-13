@@ -8,7 +8,7 @@ The following is a block diagram illustrating how this works.  The DTD, which ca
 
 Test and example files are in [test/xml2json](/NCBITools/DtdAnalyzer/tree/master/test/xml2json).
 
-A very simple, working example is given by the DTD [sample1.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.dtd) and the instance document [sample1.xml](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.xml].  You can convert the DTD into an XSLT stylesheet with the command:
+A very simple, working example is given by the DTD [sample1.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.dtd) and the instance document [sample1.xml](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.xml).  You can convert the DTD into an XSLT stylesheet with the command:
 
     dtd2xml2json -s sample1.dtd sample1-2json.xsl
 
@@ -67,16 +67,54 @@ you would use the following command to generate the XML-to-JSON stylesheet:
 
      dtd2xml2json -s sample1.dtd --basexslt xml2json.xsl sample1-2json.xsl
 
-## Other sample / test files
+## Annotating the DTD
 
-The sample files here are progressively more interesting, and walking through them
-should provide a tutorial on how to annotate the DTD to get the JSON output that you
-want.
+This tool uses DtdAnalyzer-style structured annotations, in special "json" 
+sections, to augment the information in the DTD.
 
-### sample2 - overriding the default translation
+### Root element annotations
+
+At least one element in the DTD must have the "root" tag, and that element can 
+optionally have a json annotation indicating two additional bits of information:
+"resulttype" and "version".  For example:
+
+    <!--~~ <Result>
+    This is the root element for a response.
+    ~~ tags
+    root
+    ~~ json
+    <json resulttype='sample1' version='0.2' />
+    ~~-->
+    <!ELEMENT Result      (DbList,DbInfo?)>
+
+### Default behavior
+
+By default (in the absence of any json annotations in the DTD), 
+the tool will examine the DTD and generate XSLT templates for each 
+element and attribute that it knows how to deal with.  Elements with text 
+content and attributes are, by default, converted into JSON strings.
+
+Elements that have no attributes and one-to-many instances of child elements 
+with the same name are, by default,
+converted into JSON arrays.  The DbList element in the sample1 example above
+is an example.
+
+Elements that have attributes and element children that all have different names,
+and for which no child element can occur more than once, are converted into
+JSON objects.  The DbInfo element above is an example of this.
+
+If an element's content model doesn't fit either of these patterns, then the
+tool will write a message to stderr, and no template will be generated.  For
+example, 
+
+    > dtd2xml2json -s samplex.dtd
+    Need to tell me what to do with ErrorList
 
 In [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), we 
-override the default behavior of the tool in a couple of different ways.
+override the default behavior of the tool in a couple of different ways, which will
+be discussed below.
+
+### Overriding the name for an object member
 
 By default, when the generated stylesheet converts an XML element into a member
 of a JSON object, it uses the lowercase version of the element name as the member
@@ -99,7 +137,7 @@ With that annotation, if the instance document has, for example,
       <ERROR>Invalid db name specified: fleegle</ERROR>
     ....
 
-Then the resultant JSON will look like this:
+Then the resultant JSON will look as follows.  Note the all-uppercase "ERROR".
 
     {
         "resulttype": "sample2",
@@ -107,8 +145,52 @@ Then the resultant JSON will look like this:
         "ERROR": "Invalid db name specified: fleegle",
     ....
 
-Also in [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), we
-tell the utility what to do with the &lt;ErrorList&gt; element, as follows:
+### Overriding the json type
+
+By default, "simple" attributes and elements are converted into JSON strings.
+You can override this behavior, and specify that it should be converted into
+a number or a boolean.  The following annotation causes the &lt;Count> element
+to be converted into a JSON number:
+
+    <!--~~ <Count>
+    Here we override the default type, indicating that this is a JSON number.
+    ~~json
+    <number/>
+    ~~-->
+    <!ELEMENT Count            (#PCDATA)>	<!-- \d+ -->
+
+The following specifies that this element should be converted into a JSON
+boolean value.
+
+    <!--~~ <ProblemFound>
+    This should be converted into a JSON boolean.
+    ~~json
+    <boolean/>
+    ~~-->
+    <!ELEMENT ProblemFound     (#PCDATA)> <!-- (TRUE|FALSE)  -->
+
+The next example illustrates how to specify that an element should be converted
+into a JSON array.  Note that the &lt;TranslationStack> element can take any
+number of two element children, in any order.  This doesn't match either of the
+simple content-model patterns described above for a JSON array or object, so the
+tool doesn't know what to do with it.  The DTD designer can look at the child
+elements TermSet and OP, and see that they are quite different.  So the container
+&lt;TranslationStack> can be converted into a JSON array without loss of information.
+
+    <!--~~ <TranslationStack>
+    This one is special because it can take any number of TermSet and/or OP
+    children, in any order.  So it doesn't fit cleanly into either a JSON array or object.
+    Since we know that TermSet's will get converted to objects, and OP's will get
+    converted to strings, we can just turn this into an array, without any loss of
+    information.
+    ~~json
+    <array/>
+    ~~-->
+    <!ELEMENT TranslationStack ((TermSet|OP)*)>
+
+
+Next is a more complicated example.  We tell the utility what to do with 
+the &lt;ErrorList&gt; element, as follows:
 
     <!--~~ <ErrorList>
     This one is special because it can take any number of TermSet and/or OP
@@ -148,7 +230,7 @@ is converted into this JSON:
         ]
     }
 
-### sample3 - importing a custom stylesheet
+## Importing a custom stylesheet
 
 [sample3.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.dtd)
 illustrates how to add custom templates to handle situations that are more
@@ -186,10 +268,6 @@ element, and that is done by adding the following annotation to the DTD:
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
         
-
-
-
-
 ## Limitations
 
 This project is not intended to be a robust and comprehensive solution to the problem
