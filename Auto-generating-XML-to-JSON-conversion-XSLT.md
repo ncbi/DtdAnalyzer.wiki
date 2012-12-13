@@ -1,4 +1,8 @@
-Here is a very preliminary page of documentation on the new (see issue #33) feature to allow you to use the DtdAnalyzer to generate XSLT stylesheets that can convert XML instance documents into JSON format.
+The dtd2xml2json command provides a framework for generating stylesheets that can convert XML instance documents into JSON format.  (See GitHub issue #33).
+
+The following is a block diagram illustrating how this works.  The DTD, which can contain special annotations, is used to generate an XSLT stylesheet.  That XSLT stylesheet is used to convert instance documents that conform to that DTD into JSON.
+
+[[dtd2xml2json-diagram.png]]
 
 Test and example files are in [test/xml2json](/NCBITools/DtdAnalyzer/tree/master/test/xml2json).
 
@@ -46,10 +50,6 @@ Then this should produce the following output:
             "description": "PubMed bibliographic record"
         }
     }
-
-## Data flow
-
-[[dtd2xml2json-diagram.png]]
 
 ## Specifying the location of the base XSLT
 
