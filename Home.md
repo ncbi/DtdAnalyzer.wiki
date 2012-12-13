@@ -8,6 +8,8 @@ Download the latest version (0.1) of the DtdAnalyzer from these links:
 
 ## For users
 
+* [[Auto-generating XML-to-JSON conversion XSLT]]
+
 * Reference
     * [[dtdanalyzer usage]]
     * [[dtddocumentor usage]]
