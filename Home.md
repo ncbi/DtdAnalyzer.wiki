@@ -26,10 +26,10 @@ Download the latest version (0.1) of the DtdAnalyzer from these links:
 
 ## See also
 
+* [DtdAnalyzer: A tool for analyzing and manipulating DTDs](http://www.ncbi.nlm.nih.gov/books/NBK100354/) - this paper was presented at JATSCon 2012.
+* [Presentation slides](http://jats.nlm.nih.gov/jats-con/program/2012/presentations/hess_jatscon2012.zip)
 * [[Similar tools]]
-* [DtdAnalyzer: A tool for analyzing and manipulating DTDs](http://www.ncbi.nlm.nih.gov/books/NBK100354/) - on NCBI Bookshelf
 
 ## Archives
 
 * [Paper proposal for JATSCon 2012](wiki/JATSCon-Paper-Proposal) - original paper proposal
-
