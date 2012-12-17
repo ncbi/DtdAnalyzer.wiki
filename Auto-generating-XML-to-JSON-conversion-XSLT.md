@@ -71,7 +71,16 @@ you can omit this parameter:
 ## Annotating the DTD
 
 This tool uses DtdAnalyzer-style structured annotations, in special "json" 
-sections, to augment the information in the DTD.
+sections, to augment the information in the DTD.  At the top-level, you should
+supply a DTD annotation to define some configuration information, and to give
+parameters that will be inserted at the top-level of the JSON output.  For example,
+the following tells the tool to use lowercase object member names by default 
+(lcnames="true"), and defines two parameters ("type" and "version") that will be
+inserted into the top level of the JSON output:
+
+    <!--~~ !dtd
+    ~~json <json lcnames='true' type='sample1' version='0.3' />
+    ~~-->
 
 ### Root element annotations
 
@@ -82,7 +91,6 @@ optionally have a json annotation indicating two additional bits of information:
     <!--~~ <Result>
     This is the root element for a response.
     ~~ tags root
-    ~~ json <json resulttype='sample1' version='0.2' />
     ~~-->
     <!ELEMENT Result      (DbList,DbInfo?)>
 
@@ -125,8 +133,7 @@ adding the annotation:
     specified by the name attribute here.  By default, the key would be "error", but
     we want to preserve the all-uppercase "ERROR".  Note that the value of the name 
     attribute is an XPath expression, so it is enclosed in quotes.
-    ~~json
-    <json name='"ERROR"'/>
+    ~~json <json name='"ERROR"'/>
     ~~-->
     <!ELEMENT ERROR            (#PCDATA)>	<!-- .+ -->
 
@@ -140,7 +147,7 @@ Then the resultant JSON will look as follows.  Note the all-uppercase "ERROR".
 
     {
         "resulttype": "sample2",
-        "version": "0.2",
+        "version": "0.3",
         "ERROR": "Invalid db name specified: fleegle",
     ....
 
@@ -153,8 +160,7 @@ to be converted into a JSON number:
 
     <!--~~ <Count>
     Here we override the default type, indicating that this is a JSON number.
-    ~~json
-    <number/>
+    ~~json <number/>
     ~~-->
     <!ELEMENT Count            (#PCDATA)>	<!-- \d+ -->
 
@@ -162,9 +168,7 @@ The following specifies that this element should be converted into a JSON
 boolean value.
 
     <!--~~ <ProblemFound>
-    This should be converted into a JSON boolean.
-    ~~json
-    <boolean/>
+    ~~json <boolean/>
     ~~-->
     <!ELEMENT ProblemFound     (#PCDATA)> <!-- (TRUE|FALSE)  -->
 
@@ -182,8 +186,7 @@ elements TermSet and OP, and see that they are quite different.  So the containe
     Since we know that TermSet's will get converted to objects, and OP's will get
     converted to strings, we can just turn this into an array, without any loss of
     information.
-    ~~json
-    <array/>
+    ~~json <array/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
@@ -195,10 +198,10 @@ the &lt;ErrorList&gt; element, as follows:
     This one is special because it can take any number of PhraseNotFound and/or FieldNotFound
     children.  So it doesn't fit cleanly into either a JSON array or object.
     ~~json
-    <object>
-      <array name='"phrasesnotfound"' content='PhraseNotFound'/>
-      <array name='"fieldsnotfound"' content='FieldNotFound'/>
-    </object>
+      <object>
+        <array name='"phrasesnotfound"' content='PhraseNotFound'/>
+        <array name='"fieldsnotfound"' content='FieldNotFound'/>
+      </object>
     ~~-->
     <!ELEMENT ErrorList (PhraseNotFound*, FieldNotFound*)>
 
@@ -256,7 +259,7 @@ Then, at the top of
 [sample3.xsl](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample3.xsl),
 add:
 
-    <xsl:import href="../../xslt/xml2json.xsl"/>
+    <xsl:import href="xml2json.xsl"/>
 
 Of course, the relative path that you use will depend on where you put the
 base stylesheet in your final deployment.
@@ -267,9 +270,7 @@ we need to tell the tool that it should not generate a template for this
 element, and that is done by adding the following annotation to the DTD:
 
     <!--~~ <TranslationStack>
-
-    ~~json
-    <ignore/>
+    ~~json <ignore/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
