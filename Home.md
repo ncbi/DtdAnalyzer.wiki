@@ -8,15 +8,11 @@ Download the latest version (0.1) of the DtdAnalyzer from these links:
 
 ## For users
 
-* [[Comparing two DTDs]]
+* [[Converting DTDs into XML for analysis]] - dtdanalyzer
+* [[Generating documentation]] - dtddocumentor
+* [[Comparing two DTDs]] - dtdcompare
 * [[DTD annotations]]
-* [[Auto-generating XML-to-JSON conversion XSLT]]
-
-* Reference
-    * [[dtdanalyzer usage]]
-    * [[dtddocumentor usage]]
-    * [[compare-dtds.xsl usage]]
-    * [[dtd2xml2json usage]]
+* [[Auto-generating XML-to-JSON conversion XSLT]] - dtd2xml2json
 
 * [Release Notes](https://github.com/NCBITools/DtdAnalyzer/blob/master/ReleaseNotes.md)
 
