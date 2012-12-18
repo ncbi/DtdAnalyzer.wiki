@@ -8,6 +8,7 @@ Download the latest version (0.1) of the DtdAnalyzer from these links:
 
 ## For users
 
+* [[Comparing two DTDs]]
 * [[DTD annotations]]
 * [[Auto-generating XML-to-JSON conversion XSLT]]
 
