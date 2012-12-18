@@ -35,7 +35,10 @@ This page has a detailed step-by-step instructions for a developer to follow to 
     git push
     git checkout master
 
-7.  Tag the repository with the new version number (“`v0.8`”):
+11. Try it out:  both from the "Zip" button in the repository, and from the download buttons 
+    in the GitHub pages.
+
+12.  Tag the repository with the new version number (“`v0.8`”):
 
     ```$ git tag -a v0.8 -m 'Tagging version 0.8'```
 
