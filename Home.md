@@ -2,10 +2,6 @@ Welcome to the DtdAnalyzer wiki!
 
 For now, this is where the DtdAnalyzer documentation resides. See also the [README file](https://github.com/NCBITools/DtdAnalyzer/blob/master/README.md).
 
-Download the latest version (0.1) of the DtdAnalyzer from these links:
-* [Download as .zip](https://github.com/downloads/NCBITools/DtdAnalyzer/DtdAnalyzer-0.1.zip)
-* [Download as .tar.gz](https://github.com/downloads/NCBITools/DtdAnalyzer/DtdAnalyzer-0.1.tar.gz)
-
 ## For users
 
 * [[Converting DTDs into XML for analysis]] - dtdanalyzer
