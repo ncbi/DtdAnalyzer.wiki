@@ -336,8 +336,6 @@ of mapping any possible XML to clean JSON.  Here are some of the current limitat
 
 `dtd2xml2json` generates an XSLT stylesheet from a DTD.  The stylesheet transforms instance XML documents into JSON format.
 
-This utility is documented in the page [[Auto generating xml to json conversion xslt]].
-
 Usage:
 
     dtd2xml2json [-d <xml-file> | -s <system-id> | -p <public-id>] [other options] [<out>]
