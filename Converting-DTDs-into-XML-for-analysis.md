@@ -14,12 +14,14 @@ You can specify the DTD with an instance XML document:
 
     dtdanalyzer -d test1.xml
 
-Or with a public identifer.  The following also specifies an OASIS catalog file to use to resolve these public identifiers:
+Or with a public identifer.  The following also specifies an OASIS catalog file to use to resolve these public identifiers.  Make sure you enter this command all on one line.
 
-    dtdanalyzer -p "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD v0.4 20110131//EN" \
+    dtdanalyzer -p "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD v0.4 20110131//EN" 
         -c catalog.xml
 
-In general, usage is:
+## Detailed usage information
+
+Usage:
 
     dtdanalyzer [-d <xml-file> | -s <system-id> | -p <public-id>] [other-options] [<output file>]
 
