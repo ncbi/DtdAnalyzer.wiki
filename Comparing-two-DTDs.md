@@ -1,3 +1,12 @@
+You can compare two dtds by entering the command, for example:
+
+    dtdcompare test1.dtd test2.dtd report.html
+
+This analyzes both DTDs, and generates an HTML file which gives a report of the differences.
+
+
+
+
 Until the comparison function gets fully integrated (see [GitHub issue #5](https://github.com/NCBITools/DtdAnalyzer/issues/5)) it is still a bit tedious to run.  
 
 Run it using two passes of the dtdanalyzer.  The first pass processes DTDv2, and the second pass does two things:  processes DTDv1, and then runs the comparison stylesheet.
