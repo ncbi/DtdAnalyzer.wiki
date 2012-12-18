@@ -1,10 +1,31 @@
 `dtdanalyzer` produces an XML representation (elements and attributes) of a DTD.
-Basic usage is:
+Here are some examples of usage:
+
+Convert a local DTD into XML format, and write the results onto standard output:
+
+    dtdanalyzer example.dtd
+
+Also works over HTTP.  The following reads and analyzes a JATS DTD, and writes the
+output to a file:
+
+    dtdanalyzer http://jats.nlm.nih.gov/archiving/1.0/JATS-archivearticle1.dtd archive.daz.xml
+
+You can specify the DTD with an instance XML document:
+
+    dtdanalyzer -d test1.xml
+
+Or with a public identifer.  The following also specifies an OASIS catalog file to use to resolve these public identifiers:
+
+    dtdanalyzer -p "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD v0.4 20110131//EN" \
+        -c catalog.xml
+
+In general, usage is:
 
     dtdanalyzer [-d <xml-file> | -s <system-id> | -p <public-id>] [other-options] [<output file>]
 
-All options have a short and a long form.   At least one option must be given that specifies
-the DTD that is to be processed:
+All options have a short and a long form.   The DTD to be processed can either be 
+specified with a system identifier (either using "-s" or as a bare argument), a 
+public identifier (using "-p") or by specifying an instance document ("-d").
 
 * -s, --system *system-id* - Use the given system identifier to find the DTD.  This could
   be a relative pathname, if the DTD exists in a file on your system, or an HTTP URL.
@@ -16,6 +37,7 @@ the DTD that is to be processed:
 
 Other possible options and arguments are:
 * -h,--help - Print usage information and exit.
+* -v,--version - Print version information and exit.
 * -c, --catalog *catalog-file* - Specify a file to use as the OASIS catalog, 
   to resolve system and public identifiers
 * -x, --xslt *xslt-file* - An XSLT script to run to post-process the output.  
