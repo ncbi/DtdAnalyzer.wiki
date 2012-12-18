@@ -39,12 +39,6 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
     ```$ git tag -a v0.8 -m 'Tagging version 0.8'```
 
-8.  Build the DtdAnalyzer-x.x.tar.gz and DtdAnalyzer-x.x.zip:
-
-    ```$ ant zip tar```
-
-9. Upload them to http://github.com/NCBITools/DtdAnalyzer/downloads.
-
 10.  Push everything including the tag:
 
     ```$ git push --tags```
