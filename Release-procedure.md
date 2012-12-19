@@ -70,3 +70,5 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 14.  Update the version number in `build.xml` to the next development version: After `0.x` comes `0.x.1-dev`, after `0.x.y` comes `0.x.{y+1}-dev`
 
 15. Start a new section in `ReleaseNotes.md` for the next version so that contributors can update it immediately as they commit changes
+
+16. Commit and push one last time.
