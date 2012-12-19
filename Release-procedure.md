@@ -18,11 +18,12 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
 6.  Do a full build, with the command `ant`.  Make sure this builds the zip files.
 
-7.  Commit those changes, and then switch to the github pages branch:
+7.  Commit those changes, save the newly created zip files, and then switch to the github pages branch:
 
     ```
     $ git commit -a -m "Update version number and release notes for next release"
     $ git push
+    $ mv DtdAnalyzer-*.tar.gz DtdAnalyzer-*.zip ..
     $ git checkout -b gh-pages origin/gh-pages
     ```
 
