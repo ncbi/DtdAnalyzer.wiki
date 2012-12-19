@@ -72,3 +72,5 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 15. Start a new section in `ReleaseNotes.md` for the next version so that contributors can update it immediately as they commit changes
 
 16. Commit and push one last time.
+
+17.  In your working repository, remove the jar product file from the release; e.g., lib/DtdAnalyzer-0.8.jar.
