@@ -1,20 +1,27 @@
 This page has a detailed step-by-step instructions for a developer to follow to release a new version of the DtdAnalyzer package.
 
-1.  Move your existing repository out of the way, and clone a fresh writable copy of the repository; for example,
+1.  From our working repository, build and run tests, and make sure it's in sync with the
+  GitHub remote.
+
+1.  Move this working repository out of the way, and clone a fresh writable copy of the 
+  repository; for example,
 
     ```
     $ mv DtdAnalzyer DtdAnalyzer.save
     $ git clone https://Klortho@github.com/NCBITools/DtdAnalyzer.git
     ```
 
-2.  Build and run tests.
+4.  Decide on version number, e.g., `0.8` (for something fairly major) or `0.8.12` 
+  (for mostly bug-fixes).
 
-4.  Decide on version number, e.g., `0.8` (for something fairly major) or `0.8.12` (for mostly bug-fixes).
-  Set the version number in `build.xml`
+5.  Set the version number in `build.xml`
 
-3.  Make sure the README.md is up-to-date with any important changes.  Under "Download the latest release ...", make sure it points to the download file URLs as they *will be*, after this release is uploaded to that area.
+3.  Make sure the README.md is up-to-date with any important changes.  Under "Download 
+  the latest release ...", make sure it points to the download file URLs as they 
+  *will be*, after this release is uploaded to that area.
 
-5.  Make sure that `ReleaseNotes.md` is complete, has the right version number and date, and contains a short summary of what's new.
+5.  Make sure that `ReleaseNotes.md` is complete, has the right version number and 
+  date, and contains a short summary of what's new.
 
 6.  Do a full build, with the command `ant`.  Make sure this builds the zip files.
 
@@ -27,10 +34,12 @@ This page has a detailed step-by-step instructions for a developer to follow to 
     $ git checkout -b gh-pages origin/gh-pages
     ```
 
-8.  Update the home page, index.html in the gh-pages branch.  At a minimum, update the links to the latest downloads.
+8.  Update the home page, index.html in the gh-pages branch.  At a minimum, update 
+  the links to the latest downloads.
 
-9.  Copy the newly created .zip and .tar.gz files into the gh-pages download directory, and add them
-    to the repository.
+9.  Copy the newly created .zip and .tar.gz files into their final destinations.
+  [After trying to keep them in the gh-pages download directory, I don't think this will
+  work.  It would mean the repository would grow out of control.]
 
 10.  Commit and push, and then switch back to the master branch:
 
