@@ -1,6 +1,6 @@
 This page has a detailed step-by-step instructions for a developer to follow to release a new version of the DtdAnalyzer package.
 
-1.  From our working repository, build and run tests, and make sure it's in sync with the
+1.  From your working repository, build and run tests, and make sure it's in sync with the
   GitHub remote.
 
 1.  Move this working repository out of the way, and clone a fresh writable copy of the 
@@ -23,23 +23,20 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 5.  Make sure that `ReleaseNotes.md` is complete, has the right version number and 
   date, and contains a short summary of what's new.
 
-6.  Do a full build, with the command `ant`.  Make sure this builds the zip files.
+6.  Do a full build, with the command `ant`.  Make sure this builds the zip files.  Check the size of the zip files to make sure they are sane (~5 Meg).
+
+7. Move the newly created zip files to their final destination.  (Right now, in the http://www.ncbi.nlm.nih.gov/staff/maloneyc/DtdAnalyzer directory.)
 
 7.  Commit those changes, save the newly created zip files, and then switch to the github pages branch:
 
     ```
     $ git commit -a -m "Update version number and release notes for next release"
     $ git push
-    $ mv DtdAnalyzer-*.tar.gz DtdAnalyzer-*.zip ..
     $ git checkout -b gh-pages origin/gh-pages
     ```
 
 8.  Update the home page, index.html in the gh-pages branch.  At a minimum, update 
   the links to the latest downloads.
-
-9.  Copy the newly created .zip and .tar.gz files into their final destinations.
-  [After trying to keep them in the gh-pages download directory, I don't think this will
-  work.  It would mean the repository would grow out of control.]
 
 10.  Commit and push, and then switch back to the master branch:
 
