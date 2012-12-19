@@ -1,22 +1,19 @@
 This page has a detailed step-by-step instructions for a developer to follow to release a new version of the DtdAnalyzer package.
 
-1.  Check out a fresh copy of the repository:
+1.  Check out a fresh writable copy of the repository; for example,
 
-    ```$ git clone https://github.com/NCBITools/DtdAnalyzer.git```
+    ```$ git clone https://Klortho@github.com/NCBITools/DtdAnalyzer.git```
 
 2.  Build and run tests.
 
 4.  Decide on version number, e.g., `0.8` (for something fairly major) or `0.8.12` (for mostly bug-fixes).
-
-6.  Set the version number in `build.xml`
+  Set the version number in `build.xml`
 
 3.  Make sure the README.md is up-to-date with any important changes.  Under "Download the latest release ...", make sure it points to the download file URLs as they *will be*, after this release is uploaded to that area.
 
 5.  Make sure that `ReleaseNotes.md` is complete, has the right version number and date, and contains a short summary of what's new.
 
-6.  Build, and then add the newly created jar file to the repository.  For example:
-
-    git add lib/DtdAnalyzer-0.2.jar
+6.  Do a full build, with the command `ant`.  Make sure this builds the zip files.
 
 7.  Commit those changes, and then switch to the github pages branch:
 
@@ -35,29 +32,23 @@ This page has a detailed step-by-step instructions for a developer to follow to 
     git push
     git checkout master
 
-11. Try it out:  both from the "Zip" button in the repository, and from the download buttons 
-    in the GitHub pages.
+11. Try it out from the zip files, downloaded from the buttons 
+    in the DtdAnalyzer home pages.
 
 12.  Tag the repository with the new version number (“`v0.8`”):
 
     ```$ git tag -a v0.8 -m 'Tagging version 0.8'```
 
-10.  Push everything including the tag:
+10.  Push that tag:
 
     ```$ git push --tags```
 
-11.  Draft an announcement including:
-    * Summary of changes (copied from Release notes)
-    * Names of major contributors
-    * Links to [downloads page](https://github.com/NCBITools/DtdAnalyzer/downloads), release notes (specific version, not "master"), [project page](https://github.com/NCBITools/DtdAnalyzer)
-
 12.  Announce to (ideas):
     * [JATS list](http://www.mulberrytech.com/JATS/JATS-List/index.html)
-    * NCBI news item
-    * NCBI twitter feed
+    * xml-dev list
+    * Google plus
+    * Twitter
  
-13. Announce on Twitter, Google Plus, etc.
-
 14.  Update the version number in `build.xml` to the next development version: After `0.x` comes `0.x.1-dev`, after `0.x.y` comes `0.x.{y+1}-dev`
 
 15. Start a new section in `ReleaseNotes.md` for the next version so that contributors can update it immediately as they commit changes
