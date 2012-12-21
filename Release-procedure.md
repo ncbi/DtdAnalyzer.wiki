@@ -10,7 +10,7 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 
     ```
     script/fixversion.pl <version>
-    ````
+    ```
 
 5.  Commit and push.
 
@@ -30,7 +30,7 @@ This page has a detailed step-by-step instructions for a developer to follow to 
 9. Try it out from the zip files, downloaded from the buttons 
   in the DtdAnalyzer home pages.
 
-10.  If that works, then push to production.
+10.  If that works, then push the website to production.
 
 11.  Tag the repository with the new version number (“`v0.8`”), and push that tag:
 
