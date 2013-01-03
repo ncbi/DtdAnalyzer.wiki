@@ -242,12 +242,10 @@ array which lists the `uid`s in the same order that they appear in the XML docum
 
 This is accomplished with the following annotations.  The first causes an
 instance of a &lt;DocumentSummarySet> element to be converted into a JSON
-object with:
-* One member with the key `uids`, which is an array whose members are from
-  the "uid" attributes of the children,
-* The rest of the members are generated from the child &lt;DocumentSummary>
-  elements.  The &lt;members> annotation means to apply the default rules.
+object with one member with the key `uids`, which is an array whose members are from
+the "uid" attributes of the children.  The rest of the members are generated from the child &lt;DocumentSummary> elements.  The &lt;members> annotation means to apply the default rules.
 
+    <!--~~ <DocumentSummarySet>
     ~~json 
       <object>
         <array key='uids' select='*/@uid'/>
