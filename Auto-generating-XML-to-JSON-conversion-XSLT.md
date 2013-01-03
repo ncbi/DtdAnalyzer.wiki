@@ -86,7 +86,7 @@ this):
       </json>
     ~~-->
 
-The JSON response will include a header looking like this:
+Every JSON response output from the generated stylesheet will include a header looking like this:
 
     {
         "header": {
@@ -124,7 +124,7 @@ the default behavior, you need to include annotations in the DTD.
 [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd) 
 provides many examples of DTD annotations, that are described in detail below.
 
-### Overriding the name for an object member
+### Overriding the key for an object member
 
 By default, if the `lcname` parameter is not given or is `false`, when the generated 
 stylesheet converts an XML element into a member of a JSON object, it uses the element 
@@ -132,7 +132,7 @@ name as the member name (the "key").
 
 In sample2.dtd, we *did* set the `lcname` parameter to `true`, so the element &lt;ERROR>,
 for example, would produce a key/value pair with "error" as the key.  But what if we
-want, for this one element only, to preserve the uppercase "ERROR"?  That would be
+wanted, for this one element only, to preserve the uppercase "ERROR"?  That could be
 accomplished with the following annotation.
 
     <!--~~ <ERROR>
@@ -172,25 +172,27 @@ boolean value (`true` or `false`, without quotes).
 
 The next example illustrates how to specify that an element should be converted
 into a JSON array.  Note that the &lt;TranslationStack> element can take any
-number of two element children, in any order.  This doesn't match any of the
-simple content-model patterns described above for a JSON array or object, so the
+number of each of two types of child elements, &lt;TermSet> and &lt;OP>,
+in any order.  This doesn't match any of the
+simple content-model patterns described above, so the
 tool doesn't know what to do with it.  The developer can look at the child
 elements &lt;TermSet> and &lt;OP>, and see that they are quite different.
-&lt;TermSet>s will be converted into objects, and &lt;OP>s will become string,
-and so the JSON incarnations of these would be easily distinguished.  Therefore,
-the container &lt;TranslationStack> can be converted into a JSON array without 
-any loss of information.
+&lt;TermSet>s will be converted into JSON objects, and &lt;OP>s will become 
+JSON strings, so the JSON incarnations of these would be easily distinguished.  
+Therefore, the container &lt;TranslationStack> can be converted into a JSON 
+array without any loss of information.
 
     <!--~~ <TranslationStack>
     ~~json <array/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
-In the next example, we instruct the tool to handle &lt;ErrorList> elements; that 
-it should create a nested structure of arrays inside of a JSON object.  This element
+In the next example, we instruct the tool how to handle &lt;ErrorList> elements -- that 
+it should create a nested structure of arrays inside a JSON object.  This element
 can contain any number of each of two kinds of child elements, which are not easily 
 distinguished.  The following annotation creates a JSON object, which will have
-three members.
+three members, "count", which will be the total number of element children, and
+"phrasesnotfound" and "fieldsnotfound", which are arrays.
 
     <!--~~ <ErrorList>
     ~~json
