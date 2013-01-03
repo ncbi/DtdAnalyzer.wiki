@@ -8,11 +8,11 @@ The following is a block diagram illustrating how this works.  The DTD, which ca
 
 Test and example files are in [test/xml2json](/NCBITools/DtdAnalyzer/tree/master/test/xml2json).
 
-A very simple, working example is given by the DTD [sample1.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.dtd) and the instance document [sample1.xml](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.xml).  You can convert the DTD into an XSLT stylesheet with the command:
+A very simple, working example is given by the DTD [sample1.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.dtd) and the instance document [sample1.xml](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample1.xml).  You can generate an XSLT stylesheet from the DTD with the command:
 
-    dtd2xml2json -s sample1.dtd -b ../../xslt/xml2json.xsl sample1-2json.xsl
+    dtd2xml2json sample1.dtd -b ../../xslt/xml2json.xsl sample1-2json.xsl
 
-Then, use the resulting XSLT to transform the instance into JSON with the command:
+Then, use the resulting XSLT to transform the XML instance document into JSON with the command:
 
     xsltproc sample1-2json.xsl sample1.xml
 
@@ -25,8 +25,6 @@ If the instance XML document looks like this:
       <DbList>
         <DbName>pubmed</DbName>
         <DbName>protein</DbName>
-        <DbName>nuccore</DbName>
-        <DbName>nucleotide</DbName>
       </DbList>
       <DbInfo>
         <DbName>pubmed</DbName>
@@ -35,23 +33,24 @@ If the instance XML document looks like this:
       </DbInfo>
     </Result>
 
-Then this should produce the following output:
+Then this will produce the following JSON output:
 
     {
-        "resulttype": "sample1",
-        "version": "0.2",
-        "dblist": [
-            "pubmed",
-            "protein",
-            "nuccore",
-            "nucleotide"
-        ],
-        "dbinfo": {
-            "dbname": "pubmed",
-            "menuname": "PubMed",
-            "description": "PubMed bibliographic record"
+        "Result": {
+            "DbList": [
+                "pubmed",
+                "protein"
+            ],
+            "DbInfo": {
+                "DbName": "pubmed",
+                "MenuName": "PubMed",
+                "Description": "PubMed bibliographic record"
+            }
         }
     }
+
+Note how the tool is smart enough to turn the &lt;DbList> element into an array
+and the &lt;DbInfo> element into an object.
 
 ## Specifying the location of the base XSLT
 
@@ -61,7 +60,7 @@ Since the generated stylesheet might be moved to some other location and run fro
 there, the relative path to the base stylesheet might vary.  To accommodate this,
 you can use the --basexslt (-b) command-line parameter to specify the full or relative
 path to the base stylesheet, and this will be the URL used in the &lt;xsl:import&gt;
-statement of the generated stylesheet.  The default value is "xml2json.xsl", so,
+statement of the generated stylesheet.  The default value is "xml2json.xsl"; so,
 for example, if you know that you will
 deploy the generated stylesheet and the base stylesheet into the same directory,
 you can omit this parameter:
@@ -70,16 +69,21 @@ you can omit this parameter:
 
 ## Annotating the DTD
 
-This tool uses DtdAnalyzer-style structured annotations, in special "json" 
+This tool uses [DtdAnalyzer-style structured annotations](Overview of DTD annotations), 
+in special "json" 
 sections, to augment the information in the DTD.  At the top-level, you should
 supply a DTD annotation to define some configuration information, and to give
-parameters that will be inserted at the top-level of the JSON output.  For example,
+parameters that will be inserted at the top level of the JSON output.  For example,
 the following tells the tool to use lowercase object member names by default 
 (lcnames="true"), and defines two parameters ("type" and "version") that will be
-inserted into the top level of the JSON output:
+inserted into the header of the JSON output (see sample2.dtd for an example of
+this):
 
     <!--~~ !dtd
-    ~~json <json lcnames='true' type='sample1' version='0.3' />
+    ~~json 
+      <json type='sample2' version='0.3'>
+        <config lcnames='true' />
+      </json>
     ~~-->
 
 ### Root element annotations
@@ -98,28 +102,25 @@ optionally have a json annotation indicating two additional bits of information:
 
 By default (in the absence of any json annotations in the DTD), 
 the tool will examine the DTD and generate XSLT templates for each 
-element and attribute that it knows how to deal with.  Elements with text 
-content and attributes are, by default, converted into JSON strings.
+element and attribute that it knows how to deal with.  Here is the set of 
+built-in rules: 
+* Attributes are converted into JSON strings.
+* Simple elements that have only text content and no attributes are converted 
+  into JSON strings.
+* Elements that have no attributes and one-to-many instances of only one type of
+  child element are converted into JSON arrays.  The DbList element in sample1 
+  is an example.
+* Elements that have attributes and element children that all have different 
+  names, and for which no child element can occur more than once, are converted 
+  into JSON objects.  The DbInfo element in sample1 is an example of this.
 
-Elements that have no attributes and one-to-many instances of child elements 
-with the same name are, by default,
-converted into JSON arrays.  The DbList element in the sample1 example above
-is an example.
+If an element's content model doesn't fit any of these patterns, then the
+tool will write a message to stderr, and no template will be generated.  For 
+those elements, and any elements or attributes for which you want to override
+the default behavior, you need to include annotations in the DTD.
 
-Elements that have attributes and element children that all have different names,
-and for which no child element can occur more than once, are converted into
-JSON objects.  The DbInfo element above is an example of this.
-
-If an element's content model doesn't fit either of these patterns, then the
-tool will write a message to stderr, and no template will be generated.  For
-example, 
-
-    > dtd2xml2json -s samplex.dtd
-    Need to tell me what to do with ErrorList
-
-In [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd), we 
-override the default behavior of the tool in a couple of different ways, which will
-be discussed below.
+[sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd) 
+provides many examples of DTD annotations, and they are described below.
 
 ### Overriding the name for an object member
 
