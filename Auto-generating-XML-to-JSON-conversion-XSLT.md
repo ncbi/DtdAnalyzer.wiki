@@ -187,6 +187,8 @@ array without any loss of information.
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
+## Creating JSON data structures
+
 In the next example, we instruct the tool how to handle &lt;ErrorList> elements -- that 
 it should create a nested structure of arrays inside a JSON object.  This element
 can contain any number of each of two kinds of child elements, which are not easily 
@@ -226,6 +228,55 @@ would be converted into this JSON:
             "not found field #2"
         ]
     }
+
+The next example is from sample4.dtd.  In this example, a &lt;DocumentSummarySet> 
+element can contain any number of &lt;DocumentSummary> children.  Normally this would be
+converted into a JSON array.  But suppose that each &lt;DocumentSummary> ("docsum") is known to have
+a unique `uid`, and that we would like to be able to access a docsum from within JavaScript by
+a `uid` directly?  To do that, we could turn the &lt;DocumentSummarySet> into an object
+instead of an array.
+
+But now suppose that we *also* need to preserve the order of the docsums in the output.
+JSON objects do not preserve the order of their members.  To accomplish this, we'll add an
+array which lists the `uid`s in the same order that they appear in the XML document.
+
+This is accomplished with the following annotations.  The first causes an
+instance of a &lt;DocumentSummarySet> element to be converted into a JSON
+object with:
+* One member with the key `uids`, which is an array whose members are from
+  the "uid" attributes of the children,
+* The rest of the members are generated from the child &lt;DocumentSummary>
+  elements.  The &lt;members> annotation means to apply the default rules.
+
+    ~~json 
+      <object>
+        <array key='uids' select='*/@uid'/>
+        <members/>
+      </object>
+    ~~-->
+    <!ELEMENT DocumentSummarySet (DocumentSummary)*>
+
+Next the &lt;DocumentSummary&gt; is annotated to cause the tool to use the
+"uid" attribute for the key, instead of the element name.  Note that in this
+annotation, the "name" attribute is used instead of "key".  They are similar,
+but the "name" attribute takes an XPath expression as its value, whereas the 
+"key" attribute takes a literal string.
+
+    <!--~~ <DocumentSummary>
+    ~~json <object name='@uid'/>
+    ~~-->
+    <!ELEMENT DocumentSummary ...>
+
+These annotations would produce JSON looking something like this:
+
+    "result": {
+        "uids": [
+            "52770",
+            "52771"
+        ],
+        "52770": { ... },
+        "52771": { ... }
+    } 
 
 ## Customizing with a stylesheet
 
