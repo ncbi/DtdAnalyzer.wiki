@@ -96,6 +96,9 @@ The JSON response will include a header looking like this:
         ...
     }
 
+Note that in every case, the annotations within each json section must be valid
+XML.
+
 ### Default behavior for attributes and elements
 
 By default (in the absence of any json annotations in the DTD), 
@@ -149,74 +152,69 @@ Then the resultant JSON would include the following key/value pair (note the all
 ### Overriding the json type
 
 By default, "simple" attributes and elements are converted into JSON strings.
-You can override this behavior, and specify that it should be converted into
+You can override this behavior, and specify that any given one should be converted into
 a number or a boolean.  The following annotation causes the &lt;Count> element
-to be converted into a JSON number:
+to be converted into a JSON number, which means that the value will have whitespace
+normalized, and will not be enclosed in quotes.
 
     <!--~~ <Count>
-    Here we override the default type, indicating that this is a JSON number.
     ~~json <number/>
     ~~-->
-    <!ELEMENT Count            (#PCDATA)>	<!-- \d+ -->
+    <!ELEMENT Count (#PCDATA)>
 
 The following specifies that this element should be converted into a JSON
-boolean value.
+boolean value (`true` or `false`, without quotes).
 
     <!--~~ <ProblemFound>
     ~~json <boolean/>
     ~~-->
-    <!ELEMENT ProblemFound     (#PCDATA)> <!-- (TRUE|FALSE)  -->
+    <!ELEMENT ProblemFound (#PCDATA)>
 
 The next example illustrates how to specify that an element should be converted
 into a JSON array.  Note that the &lt;TranslationStack> element can take any
-number of two element children, in any order.  This doesn't match either of the
+number of two element children, in any order.  This doesn't match any of the
 simple content-model patterns described above for a JSON array or object, so the
-tool doesn't know what to do with it.  The DTD designer can look at the child
-elements TermSet and OP, and see that they are quite different.  So the container
-&lt;TranslationStack> can be converted into a JSON array without loss of information.
+tool doesn't know what to do with it.  The developer can look at the child
+elements &lt;TermSet> and &lt;OP>, and see that they are quite different.
+&lt;TermSet>s will be converted into objects, and &lt;OP>s will become string,
+and so the JSON incarnations of these would be easily distinguished.  Therefore,
+the container &lt;TranslationStack> can be converted into a JSON array without 
+any loss of information.
 
     <!--~~ <TranslationStack>
-    This one is special because it can take any number of TermSet and/or OP
-    children, in any order.  So it doesn't fit cleanly into either a JSON array or object.
-    Since we know that TermSet's will get converted to objects, and OP's will get
-    converted to strings, we can just turn this into an array, without any loss of
-    information.
     ~~json <array/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
-
-Next is a more complicated example.  We tell the utility what to do with 
-the &lt;ErrorList&gt; element, as follows:
+In the next example, we instruct the tool to handle &lt;ErrorList> elements; that 
+it should create a nested structure of arrays inside of a JSON object.  This element
+can contain any number of each of two kinds of child elements, which are not easily 
+distinguished.  The following annotation creates a JSON object, which will have
+three members.
 
     <!--~~ <ErrorList>
-    This one is special because it can take any number of PhraseNotFound and/or FieldNotFound
-    children.  So it doesn't fit cleanly into either a JSON array or object.
     ~~json
       <object>
-        <array name='"phrasesnotfound"' content='PhraseNotFound'/>
-        <array name='"fieldsnotfound"' content='FieldNotFound'/>
+        <number key='count' select='count(*)'/>
+        <array key='phrasesnotfound' content='PhraseNotFound'/>
+        <array key='fieldsnotfound' content='FieldNotFound'/>
       </object>
     ~~-->
     <!ELEMENT ErrorList (PhraseNotFound*, FieldNotFound*)>
 
-This tells the tool that when it encounters an &lt;ErrorList&gt; element, it 
-should convert it into a JSON object with two array children.  The first child
-will have a member name "phrasesnotfound", and the content of that array will
-be derived from the XML objects that match the XPath expression PhrasesNotFound.
-
 With this definition, the following XML,
 
     <ErrorList>
-        <PhraseNotFound>not found phrase #1</PhraseNotFound>
-        <PhraseNotFound>not found phrase #2</PhraseNotFound>
-        <FieldNotFound>not found field #1</FieldNotFound>
-        <FieldNotFound>not found field #2</FieldNotFound>
+      <PhraseNotFound>not found phrase #1</PhraseNotFound>
+      <PhraseNotFound>not found phrase #2</PhraseNotFound>
+      <FieldNotFound>not found field #1</FieldNotFound>
+      <FieldNotFound>not found field #2</FieldNotFound>
     </ErrorList>
 
-is converted into this JSON:
+would be converted into this JSON:
 
     "errorlist": {
+        "count": 4,
         "phrasesnotfound": [
             "not found phrase #1",
             "not found phrase #2"
