@@ -71,9 +71,9 @@ you can omit this parameter:
 
 This tool uses [DtdAnalyzer-style structured annotations](Overview of DTD annotations), 
 in special "json" 
-sections, to augment the information in the DTD.  At the top-level, you should
-supply a DTD annotation to define some configuration information, and to give
-parameters that will be inserted at the top level of the JSON output.  For example,
+sections, to augment the information in the DTD.  At the top-level, you can
+supply a DTD annotation to define some configuration information and to give
+parameters that will be inserted into a header of the JSON output.  For example,
 the following tells the tool to use lowercase object member names by default 
 (lcnames="true"), and defines two parameters ("type" and "version") that will be
 inserted into the header of the JSON output (see sample2.dtd for an example of
@@ -86,24 +86,23 @@ this):
       </json>
     ~~-->
 
-### Root element annotations
+The JSON response will include a header looking like this:
 
-At least one element in the DTD must have the "root" tag, and that element can 
-optionally have a json annotation indicating two additional bits of information:
-"resulttype" and "version".  For example:
+    {
+        "header": {
+            "type": "sample2",
+            "version": "0.3"
+        },
+        ...
+    }
 
-    <!--~~ <Result>
-    This is the root element for a response.
-    ~~ tags root
-    ~~-->
-    <!ELEMENT Result      (DbList,DbInfo?)>
-
-### Default behavior
+### Default behavior for attributes and elements
 
 By default (in the absence of any json annotations in the DTD), 
 the tool will examine the DTD and generate XSLT templates for each 
-element and attribute that it knows how to deal with.  Here is the set of 
-built-in rules: 
+element and attribute that it knows how to deal with.  The set of 
+built-in rules are:
+
 * Attributes are converted into JSON strings.
 * Simple elements that have only text content and no attributes are converted 
   into JSON strings.
@@ -120,37 +119,32 @@ those elements, and any elements or attributes for which you want to override
 the default behavior, you need to include annotations in the DTD.
 
 [sample2.dtd](/NCBITools/DtdAnalyzer/blob/master/test/xml2json/sample2.dtd) 
-provides many examples of DTD annotations, and they are described below.
+provides many examples of DTD annotations, that are described in detail below.
 
 ### Overriding the name for an object member
 
-By default, when the generated stylesheet converts an XML element into a member
-of a JSON object, it uses the lowercase version of the element name as the member
-name.  In sample2.dtd, we override this behavior for the &lt;ERROR&gt; element by
-adding the annotation:
+By default, if the `lcname` parameter is not given or is `false`, when the generated 
+stylesheet converts an XML element into a member of a JSON object, it uses the element 
+name as the member name (the "key").  
+
+In sample2.dtd, we *did* set the `lcname` parameter to `true`, so the element &lt;ERROR>,
+for example, would produce a key/value pair with "error" as the key.  But what if we
+want, for this one element only, to preserve the uppercase "ERROR"?  That would be
+accomplished with the following annotation.
 
     <!--~~ <ERROR>
-    This element (tested in sample2a.xml) becomes a key-value pair, and the key is
-    specified by the name attribute here.  By default, the key would be "error", but
-    we want to preserve the all-uppercase "ERROR".  Note that the value of the name 
-    attribute is an XPath expression, so it is enclosed in quotes.
-    ~~json <json name='"ERROR"'/>
+    ~~json <json key='ERROR'/>
     ~~-->
-    <!ELEMENT ERROR            (#PCDATA)>	<!-- .+ -->
+    <!ELEMENT ERROR (#PCDATA)>
 
-With that annotation, if the instance document has, for example,
+With that annotation, if the instance document had, for example,
 
-    <Result>
-      <ERROR>Invalid db name specified: fleegle</ERROR>
-    ....
+    <ERROR>Invalid db name specified: fleegle</ERROR>
 
-Then the resultant JSON will look as follows.  Note the all-uppercase "ERROR".
+Then the resultant JSON would include the following key/value pair (note the all-uppercase 
+"ERROR").
 
-    {
-        "resulttype": "sample2",
-        "version": "0.3",
-        "ERROR": "Invalid db name specified: fleegle",
-    ....
+    "ERROR": "Invalid db name specified: fleegle",
 
 ### Overriding the json type
 
