@@ -1,4 +1,4 @@
-# Runtime dependencies
+## Runtime dependencies
 
 The following jar files are required, and are already included in the `lib` directory 
 of the project.  The script `getlibs.sh` is being maintained to download and
@@ -23,7 +23,7 @@ For structured comments in Markdown format:
   also substitute any other comment-processor that you want (even other formats), and use 
   the "--docproc" option to pass the command into `dtdanalyzer` or `dtddocumentor`.
 
-# Development dependencies
+## Development dependencies
 
 In addition to the dependencies for running the tools, there may be others required for
 development and testing.
