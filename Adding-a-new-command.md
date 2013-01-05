@@ -3,11 +3,12 @@ instructions, we'll assume the tool is named "dtdexample".
 
 **Create command line scripts**
 
-* Copying `dtdanalyzer` → `dtdexample` and `dtdanalyzer.bat` → `dtdexample.bat`.  
-* In each, change one and only one thing:  the name of the class file invoked on the `java` 
+* Copy `dtdanalyzer` → `dtdexample` and `dtdanalyzer.bat` → `dtdexample.bat`.  
+* In each of the new scripts, change one and only one thing:  the name of the class file 
+  invoked on the `java` 
   command line:  `gov.ncbi.pmc.dtdanalyzer.DtdAnalyzer` → `gov.ncbi.pmc.dtdanalyzer.DtdExample`.
 * Add `dtdexample` to the list of executable files, in the `execfiles` property, in `build.xml`.
-  This makes sure that the Unix scripts have execute permissions inside the generated zip
+  This ensures that the Unix scripts have execute permissions inside the generated zip
   files, when releases are done.
 
 **Create the executable Java class**
@@ -18,4 +19,5 @@ instructions, we'll assume the tool is named "dtdexample".
 **Finish up**
 
 * Write tests and examples in the `test` directory.
+* Test on both Unix and Windows.
 * Don't forget to add everything to the git repository.
