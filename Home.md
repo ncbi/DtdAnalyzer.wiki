@@ -18,6 +18,7 @@ For now, this is where the DtdAnalyzer documentation resides. See also the [READ
 * [[Development environment]]
 * [[Dependencies]]
 * [[Release procedure]]
+* [[Adding a new command/tool]]
 
 ## See also
 
