@@ -1,0 +1,20 @@
+Here are the steps to go through to add a new command-line tool to the collection.  For the purposes of these
+instructions, we'll assume the tool is named "dtdexample".
+
+**Create command line scripts**
+
+* Copying `dtdanalyzer` → `dtdexample` and `dtdanalyzer.bat` → `dtdexample.bat`.  
+* In each, change one and only one thing:  the name of the class file invoked on the `java` 
+  command line:  `gov.ncbi.pmc.dtdanalyzer.DtdAnalyzer` → `gov.ncbi.pmc.dtdanalyzer.DtdExample`.
+* Add `dtdexample` to the list of executable files, in the `execfiles` property, in `build.xml`.
+  This makes sure that the Unix scripts have execute permissions inside the generated zip
+  files, when releases are done.
+
+**Create the executable Java class**
+
+* In `src/gov/ncbi/pmc/dtdanalyzer`, copy `DtdAppTemplate.java` `DtdExample.java`
+* Modify that class file according to the needs of your app.  Use any of the others as examples.
+
+**Finish up**
+
+* Don't forget to all the new files to the git repository.
