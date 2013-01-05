@@ -12,9 +12,10 @@ instructions, we'll assume the tool is named "dtdexample".
 
 **Create the executable Java class**
 
-* In `src/gov/ncbi/pmc/dtdanalyzer`, copy `DtdAppTemplate.java` `DtdExample.java`
+* In `src/gov/ncbi/pmc/dtdanalyzer`, copy `DtdAppTemplate.java` → `DtdExample.java`
 * Modify that class file according to the needs of your app.  Use any of the others as examples.
 
 **Finish up**
 
-* Don't forget to all the new files to the git repository.
+* Write tests and examples in the `test` directory.
+* Don't forget to add everything to the git repository.
