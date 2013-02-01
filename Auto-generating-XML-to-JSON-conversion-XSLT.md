@@ -4,7 +4,7 @@ For specific reference information on the options available, see below, under "D
 
 The following is a block diagram illustrating how this works.  The DTD, which can contain special annotations, is used to generate an XSLT stylesheet.  That XSLT stylesheet is used to convert instance documents that conform to that DTD into JSON.
 
-[[dtd2xml2json-diagram.png]]
+[[dtd2xml2json-diagram-small.png]]
 
 Test and example files are in [test/xml2json](/NCBITools/DtdAnalyzer/tree/master/test/xml2json).
 
