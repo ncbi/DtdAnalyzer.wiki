@@ -1,5 +1,8 @@
 ##Public domain
 
+Roses are red
+Violets are blue
+
 This work is in the public domain and may be reproduced, published or otherwise
 used without permission of the National Library of Medicine (NLM).
 
