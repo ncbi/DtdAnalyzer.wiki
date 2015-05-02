@@ -314,7 +314,7 @@ we need to tell the tool that it should not generate a template for this
 element, and that is done by adding the following annotation to the DTD:
 
     <!--~~ <TranslationStack>
-    ~~json <ignore/>
+    ~~json <custom/>
     ~~-->
     <!ELEMENT TranslationStack ((TermSet|OP)*)>
 
