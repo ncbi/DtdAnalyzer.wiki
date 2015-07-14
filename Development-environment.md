@@ -3,14 +3,14 @@ To build the code and do development, you'll need:
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) v5 or later, for compiling Java sources. Run `java -version` and `javac` on the command line to see if it's there.
 * [Apache Ant](http://ant.apache.org/), for building. Run `ant` on the command line to see if it's there.
 
-##Getting the source
+## Getting the source
 
 Get the code by forking the GitHub repository and cloning your fork, or directly clone the 
 main repository.  For example,
 
-```git clone git@github.com:NCBITools/DtdAnalyzer.git```
+```git clone https://github.com/ncbi/DtdAnalyzer.git```
 
-##Building with ant
+## Building with ant
 
 DtdAnalyzer uses Apache Ant as its build system. You can run `ant -p` from the project's 
 main directory to get an overview of available targets:
