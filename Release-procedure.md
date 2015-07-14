@@ -19,8 +19,8 @@ This page has a detailed step-by-step instructions for a developer to follow to 
   repository; for example,
 
     ```
-    $ mv DtdAnalzyer DtdAnalyzer.save
-    $ git clone https://Klortho@github.com/NCBITools/DtdAnalyzer.git
+    $ mv DtdAnalyzer DtdAnalyzer.save
+    $ git clone git@github.com:ncbi/DtdAnalyzer.git
     ```
 
 7.  Do a full build, with the command `ant`.  Make sure this builds the zip files.  Check the size of the zip files to make sure they are sane (~5 Meg).
