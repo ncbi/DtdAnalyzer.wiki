@@ -28,3 +28,15 @@ To run the DtdAnalyzer tools, you need to do at least `ant jar`.
 <tr><td>ant zip</td><td>Generate distribution file in zip format</td></tr>
 </table>
 
+## Testing
+
+There are a few tests scattered about, here and there.
+
+### dtd2xml2json
+
+See test/xml2json
+
+### dtdflatten
+
+See test/dtdflatten/test.pl.  This is pretty rudimentary. It flattens the NISO JATS 1.0
+archiving DTD, and validates a simple test file against it.
