@@ -1,7 +1,7 @@
 To build the code and do development, you'll need:
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) v5 or later, for compiling Java sources. Run `java -version` and `javac` on the command line to see if it's there.
-* [Apache Ant](http://ant.apache.org/), for building D2RQ. Run `ant` on the command line to see if it's there.
+* [Apache Ant](http://ant.apache.org/), for building. Run `ant` on the command line to see if it's there.
 
 ##Getting the source
 
